@@ -29,14 +29,14 @@ html{scroll-behavior:smooth}
 body{
   margin:0;
   background-color:var(--bg);
-  /* Texture กระดาษยับจริง + ลายไทยประจำยาม/ลายกนกที่ชัดขึ้น */
+  /* Texture กระดาษยับจริง + ลายกระจัง/พุ่มข้าวบิณฑ์เส้นบางโปร่ง (opacity 0.13) */
   background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%239e7127' stroke-width='1.5' opacity='0.28'%3E%3Cpath d='M60 8 C69 28 86 43 106 52 C86 61 69 76 60 96 C51 76 34 61 14 52 C34 43 51 28 60 8 Z'/%3E%3Cpath d='M60 26 C65 37 74 46 86 52 C74 58 65 67 60 78 C55 67 46 58 34 52 C46 46 55 37 60 26 Z'/%3E%3Ccircle cx='60' cy='52' r='6' fill='%239e7127' fill-opacity='0.14'/%3E%3Cpath d='M0 0 C14 12 22 26 24 42 M120 0 C106 12 98 26 96 42 M0 120 C14 108 22 94 24 78 M120 120 C106 108 98 94 96 78'/%3E%3Cpath d='M0 52 L14 52 M106 52 L120 52 M60 0 L60 8 M60 96 L60 120' stroke-dasharray='3 4'/%3E%3C/g%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%239e7127' stroke-width='0.9' opacity='0.13'%3E%3Cpath d='M48 6 C54 22 66 36 86 48 C66 60 54 74 48 90 C42 74 30 60 10 48 C30 36 42 22 48 6 Z'/%3E%3Cpath d='M48 22 C52 32 58 40 70 48 C58 56 52 64 48 74 C44 64 38 56 26 48 C38 40 44 32 48 22 Z'/%3E%3Cpath d='M48 0 L48 6 M48 90 L48 96 M0 48 L10 48 M86 48 L96 48'/%3E%3Ccircle cx='48' cy='48' r='2.5' fill='%239e7127'/%3E%3Ccircle cx='0' cy='0' r='3'/%3E%3Ccircle cx='96' cy='0' r='3'/%3E%3Ccircle cx='0' cy='96' r='3'/%3E%3Ccircle cx='96' cy='96' r='3'/%3E%3C/g%3E%3C/svg%3E"),
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='crumple'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.032' numOctaves='5' result='noise'/%3E%3CfeDiffuseLighting in='noise' lighting-color='%23f8efe0' surfaceScale='2.2'%3E%3CfeDistantLight azimuth='45' elevation='62'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23crumple)' opacity='0.48'/%3E%3C/svg%3E"),
     radial-gradient(circle at 15% 20%, rgba(168,123,50,.15) 0%, transparent 34%),
     radial-gradient(circle at 85% 75%, rgba(140,36,28,.09) 0%, transparent 36%),
     linear-gradient(90deg, rgba(95,62,32,.11) 0%, transparent 6%, transparent 94%, rgba(95,62,32,.11) 100%);
-  background-size:120px 120px, 400px 400px, 100% 100%, 100% 100%, 100% 100%;
+  background-size:96px 96px, 400px 400px, 100% 100%, 100% 100%, 100% 100%;
   color:var(--ink);
   font:400 16px/1.8 'IBM Plex Sans Thai',sans-serif;
   overflow-x:hidden;
@@ -101,8 +101,8 @@ a{color:inherit;text-decoration:none}
   border:1.5px solid var(--gold-bright);
   box-shadow:0 2px 5px rgba(0,0,0,.22);
 }
-.nav-links{display:flex;align-items:center;gap:14px;font-size:.9rem;color:var(--muted)}
-.nav-links a{transition:color .2s}
+.nav-links{display:flex;align-items:center;gap:10px;font-size:.9rem;color:var(--muted)}
+.nav-links a{transition:color .2s;margin-right:6px}
 .nav-links a:hover{color:var(--red)}
 .sfx-btn{
   width:38px;height:38px;padding:0;border-radius:50%;
@@ -113,12 +113,19 @@ a{color:inherit;text-decoration:none}
 }
 .sfx-btn:hover{border-color:var(--red);color:var(--red)}
 .sfx-btn.muted{opacity:.5}
+.sfx-btn.bgm-on{
+  background:var(--gold-light);
+  border-color:var(--gold);
+  color:var(--red);
+  box-shadow:0 0 10px rgba(168,123,50,.28);
+}
 .nav-cta{
   background:linear-gradient(180deg, #9c2b22, var(--red));
   color:#fffaf0;border:1.5px solid #5e1611;
   padding:7px 20px;border-radius:var(--pill);font-weight:500;cursor:pointer;font-family:inherit;font-size:.88rem;
   transition:all .2s ease;
   box-shadow:0 3px 0 #56140f, 0 5px 12px rgba(90,22,18,.22);
+  margin-left:4px;
 }
 .nav-cta:hover{background:var(--red-hover);transform:translateY(-1px)}
 @media(max-width:640px){.nav-links a.hide-sm{display:none}}
@@ -159,10 +166,10 @@ button:hover{border-color:var(--red);color:var(--red);background:#fff}
   pointer-events:none;
 }
 
-/* ลายกนกมุมกรอบ (คมชัดขึ้น + ใหญ่ขึ้น + สีทอง-แดงชาด) */
+/* ลายกนกมุมกรอบทรงอ่อนช้อย + ลด opacity ลงให้สบายตา */
 .kanok{
-  position:absolute;width:46px;height:46px;pointer-events:none;z-index:4;opacity:.92;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath fill='none' stroke='%239e7127' stroke-width='2.6' d='M2 46 L2 16 C2 7 7 2 16 2 L46 2'/%3E%3Cpath fill='none' stroke='%238c241c' stroke-width='1.3' d='M6 40 L6 18 C6 11 11 6 18 6 L40 6'/%3E%3Cpath fill='%23c4933b' d='M10 22 C10 13 15 10 24 10 C18 14 15 18 14 25 Z'/%3E%3Ccircle cx='10' cy='10' r='2.8' fill='%238c241c'/%3E%3C/svg%3E");
+  position:absolute;width:44px;height:44px;pointer-events:none;z-index:4;opacity:.62;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath fill='none' stroke='%239e7127' stroke-width='1.5' stroke-linecap='round' d='M4 44 L4 18 C4 9 9 4 18 4 L44 4'/%3E%3Cpath fill='none' stroke='%239e7127' stroke-width='0.9' stroke-dasharray='2 2' d='M9 38 L9 20 C9 13 13 9 20 9 L38 9'/%3E%3Cpath fill='%239e7127' fill-opacity='0.28' stroke='%239e7127' stroke-width='1' d='M4 4 C14 4 18 10 18 18 C10 18 4 14 4 4 Z'/%3E%3Ccircle cx='18' cy='18' r='1.8' fill='%238c241c'/%3E%3C/svg%3E");
   background-size:contain;background-repeat:no-repeat;
 }
 .k-tl{top:6px;left:6px}
@@ -494,7 +501,6 @@ button:hover{border-color:var(--red);color:var(--red);background:#fff}
   transition:all .18s ease;display:flex;align-items:flex-start;gap:12px;
   box-shadow:0 4px 0 rgba(115,82,50,.12), 0 6px 14px rgba(72,46,22,.06);
 }
-/* เปลี่ยนจากอิโมจิดินสอเป็นสัญลักษณ์ลายประจำยามสีทอง */
 .choice-btn::before{
   content:"❖";color:var(--gold);font-size:.95rem;line-height:1.65;flex-shrink:0;
 }
@@ -590,7 +596,8 @@ footer{text-align:center;margin-top:72px;color:var(--muted);border-top:2px dashe
     <nav class="nav-links">
       <a href="#about" class="hide-sm">ปฐมบท</a>
       <a href="#encyclopedia" class="hide-sm">สมุดภาพ 16 ตน</a>
-      <button class="sfx-btn" id="sfxToggle" title="เปิด/ปิดเสียงพลิกกระดาษ" aria-label="เปิดหรือปิดเสียง">🔊</button>
+      <button class="sfx-btn" id="bgmToggle" title="เปิด/ปิดเพลงพื้นหลัง" aria-label="เปิดหรือปิดเพลงพื้นหลัง">♪</button>
+      <button class="sfx-btn" id="sfxToggle" title="เปิด/ปิดเสียงพลิกกระดาษ" aria-label="เปิดหรือปิดเสียงพลิกกระดาษ">🔊</button>
       <button class="nav-cta go-trigger">เปิดบันทึกผจญภัย</button>
     </nav>
   </div>
@@ -674,7 +681,9 @@ footer{text-align:center;margin-top:72px;color:var(--muted);border-top:2px dashe
 <div class="toast" id="toast"></div>
 
 <script>
-// === ระบบเสียงพลิกหน้ากระดาษ (เพิ่มความดังชัดเจนขึ้นมาก) ===
+const $=x=>document.getElementById(x);
+
+// === ระบบเสียงพลิกหน้ากระดาษ (ชัดเจนขึ้น) ===
 let soundOn = true;
 let audioCtx = null;
 const playPageFlip = () => {
@@ -730,17 +739,103 @@ const playBell = () => {
   } catch (e) {}
 };
 
-// ปุ่มเปิด-ปิดเสียง
-const sfxBtn = document.getElementById('sfxToggle');
-sfxBtn.onclick = () => {
+// === ระบบเพลงพื้นหลังสไตล์ไทยผ่อนคลาย (Pentatonic Ambient) ===
+let bgmOn = true;
+let bgmStarted = false;
+let bgmTimer = null;
+const THAI_NOTES = [293.66, 329.63, 369.99, 440.00, 493.88, 587.33, 659.25];
+
+const playSoftNote = () => {
+  if (!bgmOn) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+
+    const now = audioCtx.currentTime;
+    const freq = THAI_NOTES[Math.floor(Math.random() * THAI_NOTES.length)];
+
+    const osc = audioCtx.createOscillator();
+    const osc2 = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    const filter = audioCtx.createBiquadFilter();
+
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(freq, now);
+    osc2.type = 'triangle';
+    osc2.frequency.setValueAtTime(freq * 2, now);
+
+    filter.type = 'lowpass';
+    filter.frequency.setValueAtTime(1200, now);
+
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.linearRampToValueAtTime(0.045, now + 0.08);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 3.2);
+
+    const gain2 = audioCtx.createGain();
+    gain2.gain.setValueAtTime(0.008, now);
+    gain2.gain.exponentialRampToValueAtTime(0.0001, now + 1.5);
+
+    osc.connect(filter);
+    osc2.connect(gain2);
+    gain2.connect(filter);
+    filter.connect(gain);
+    gain.connect(audioCtx.destination);
+
+    osc.start(now);
+    osc2.start(now);
+    osc.stop(now + 3.3);
+    osc2.stop(now + 1.6);
+  } catch (e) {}
+};
+
+const startBGM = () => {
+  if (bgmStarted) return;
+  bgmStarted = true;
+  if (bgmOn) {
+    $('bgmToggle').classList.add('bgm-on');
+    playSoftNote();
+  }
+  const loop = () => {
+    const nextDelay = 1600 + Math.random() * 1900;
+    bgmTimer = setTimeout(() => {
+      playSoftNote();
+      loop();
+    }, nextDelay);
+  };
+  loop();
+};
+
+// ปุ่มเปิด-ปิดเพลงพื้นหลัง
+const bgmBtn = $('bgmToggle');
+bgmBtn.onclick = (e) => {
+  e.stopPropagation();
+  bgmOn = !bgmOn;
+  bgmBtn.textContent = bgmOn ? '♪' : '✕';
+  bgmBtn.classList.toggle('muted', !bgmOn);
+  bgmBtn.classList.toggle('bgm-on', bgmOn);
+  if (bgmOn) {
+    if (!bgmStarted) startBGM();
+    else playSoftNote();
+  }
+};
+
+// ปุ่มเปิด-ปิดเสียงพลิกกระดาษ
+const sfxBtn = $('sfxToggle');
+sfxBtn.onclick = (e) => {
+  e.stopPropagation();
   soundOn = !soundOn;
   sfxBtn.textContent = soundOn ? '🔊' : '🔇';
   sfxBtn.classList.toggle('muted', !soundOn);
   if (soundOn) playPageFlip();
 };
 
+// เริ่มเล่นเพลงอัตโนมัติเมื่อผู้ใช้แตะหรือคลิกหน้าเว็บครั้งแรก
+document.addEventListener('pointerdown', () => {
+  if (!bgmStarted && bgmOn) startBGM();
+}, { once: true });
+
 // สร้างละอองทองลอยเบา ๆ
-const dustEl=document.getElementById('dust');
+const dustEl=$('dust');
 for(let j=0;j<16;j++){
   const sp=document.createElement('i');
   sp.style.left=Math.random()*100+'%';
@@ -841,7 +936,6 @@ const info=d=>{
   <p class="mbti-hint">ใกล้เคียงบุคลิกแบบ ${d[0]}</p>`;
 };
 
-const $=x=>document.getElementById(x);
 const byId=t=>D.find(d=>d[0]==t);
 const showToast=msg=>{
   const t=$('toast');t.textContent=msg;t.classList.add('show');
@@ -856,7 +950,6 @@ function downloadStoryCard(res, bestMatch, diffMatch){
   canvas.height = 1920;
   const ctx = canvas.getContext('2d');
 
-  // พื้นหลังสีกระดาษครีมอบอุ่น
   const grad = ctx.createLinearGradient(0, 0, 1080, 1920);
   grad.addColorStop(0, '#f9f2e4');
   grad.addColorStop(0.5, '#f2e3c6');
@@ -864,7 +957,6 @@ function downloadStoryCard(res, bestMatch, diffMatch){
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, 1080, 1920);
 
-  // กรอบเส้นคู่ลายไทย
   ctx.strokeStyle = 'rgba(140, 36, 28, 0.42)';
   ctx.lineWidth = 4;
   ctx.strokeRect(48, 48, 984, 1824);
@@ -872,7 +964,6 @@ function downloadStoryCard(res, bestMatch, diffMatch){
   ctx.lineWidth = 2;
   ctx.strokeRect(66, 66, 948, 1788);
 
-  // หัวเรื่องบน
   ctx.fillStyle = '#8c241c';
   ctx.font = '600 40px "Noto Serif Thai", serif';
   ctx.textAlign = 'center';
@@ -882,7 +973,6 @@ function downloadStoryCard(res, bestMatch, diffMatch){
   ctx.font = '400 32px "IBM Plex Sans Thai", sans-serif';
   ctx.fillText('จิตวิญญาณของคุณต้องกับ...', 540, 235);
 
-  // กรอบรูปกลาง
   const boxSize = 580;
   const bx = (1080 - boxSize) / 2;
   const by = 290;
