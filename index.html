@@ -582,8 +582,8 @@ footer{text-align:center;margin-top:72px;color:var(--muted);border-top:2px dashe
   <section class="hero">
     <div class="hero-copy">
       <div class="eyebrow-row">
-        <span class="eyebrow">❖ นิทานบททดสอบ 12 สถานการณ์</span>
-        <span class="stamp">ฉบับสมุดข่อย</span>
+        <span class="eyebrow">❖ แบบจำลองสถานการณ์</span>
+       
       </div>
       <h1>คุณคือสัตว์หิมพานต์<br>ตัวไหนในป่านี้</h1>
       <p class="lead">เมื่อคุณและแก๊งเพื่อนหลุดเข้าไปติดอยู่ในป่าหิมพานต์ การตัดสินใจตลอด 12 เหตุการณ์จะเผยให้เห็นว่าจิตวิญญาณของคุณต้องกับสัตว์หิมพานต์ตนใด</p>
@@ -1009,20 +1009,6 @@ function downloadStoryCard(res, bestMatch, diffMatch, axes){
   ctx.font = '400 30px "IBM Plex Sans Thai", sans-serif';
   ctx.fillText('จิตวิญญาณของคุณต้องกับ...', 540, 202);
 
-  // ตราประทับเอียงมุมขวาบน
-  ctx.save();
-  ctx.translate(840, 192);
-  ctx.rotate(0.14);
-  ctx.strokeStyle = 'rgba(140, 36, 28, 0.6)';
-  ctx.lineWidth = 2.5;
-  ctx.setLineDash([8, 5]);
-  ctx.strokeRect(-92, -26, 184, 52);
-  ctx.setLineDash([]);
-  ctx.fillStyle = 'rgba(140, 36, 28, 0.78)';
-  ctx.font = '600 22px "Noto Serif Thai", serif';
-  ctx.fillText('ฉบับสมุดข่อย', 0, 8);
-  ctx.restore();
-
   // 6. กรอบรูปสัตว์หิมพานต์มีเงา + ขอบทอง
   const boxSize = 510;
   const bx = (1080 - boxSize) / 2;
@@ -1116,7 +1102,7 @@ function downloadStoryCard(res, bestMatch, diffMatch, axes){
     // 10. ท้ายการ์ด
     ctx.fillStyle = '#674f3b';
     ctx.font = '400 26px "IBM Plex Sans Thai", sans-serif';
-    ctx.fillText('คุณคือสัตว์หิมพานต์ตัวไหนในป่านี้  •  ' + res[0], 540, 1765);
+    ctx.fillText('ลักษณะนิสัยคล้ายบุคลิกแบบ: •  ' + res[0], 540, 1765);
 
     const a = document.createElement('a');
     a.download = `himmapan-${res[0]}.png`;
