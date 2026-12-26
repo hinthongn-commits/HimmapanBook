@@ -1,0 +1,853 @@
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>คุณคือสัตว์หิมพานต์ตัวไหนในป่านี้</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500&family=Noto+Serif+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  box-sizing:border-box;
+  padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);
+  --bg:#f4ead6;
+  --paper:#fffdf7;
+  --paper-warm:#f3e6cc;
+  --kraft:#e1cda8;
+  --ink:#2f1f14;
+  --muted:#6d5642;
+  --gold:#a87b32;
+  --gold-light:rgba(168,123,50,.22);
+  --red:#8c2820;
+  --red-hover:#6f1e18;
+  --line:rgba(105,72,42,.22);
+  --r-sm:12px;
+  --r-md:18px;
+  --r-lg:24px;
+  --pill:999px;
+}
+*{box-sizing:inherit}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background-color:var(--bg);
+  /* Texture กระดาษยับจริงด้วย SVG Diffuse Lighting + รอยพับสมุด */
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='crumple'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.032' numOctaves='5' result='noise'/%3E%3CfeDiffuseLighting in='noise' lighting-color='%23f8efe0' surfaceScale='2.2'%3E%3CfeDistantLight azimuth='45' elevation='62'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23crumple)' opacity='0.55'/%3E%3C/svg%3E"),
+    radial-gradient(circle at 15% 20%, rgba(168,123,50,.12) 0%, transparent 32%),
+    radial-gradient(circle at 85% 75%, rgba(140,40,32,.07) 0%, transparent 34%),
+    linear-gradient(90deg, rgba(110,76,44,.08) 0%, transparent 6%, transparent 94%, rgba(110,76,44,.08) 100%);
+  background-size:400px 400px, 100% 100%, 100% 100%, 100% 100%;
+  color:var(--ink);
+  font:400 16px/1.8 'IBM Plex Sans Thai',sans-serif;
+  overflow-x:hidden;
+  min-height:100vh;
+  position:relative;
+}
+
+/* ขอบกระดาษเก่าจาง ๆ */
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:40;
+  box-shadow:inset 0 0 65px rgba(105,70,38,.22);
+}
+
+/* ละอองทอง/ฝุ่นแดดลอยเบา ๆ */
+.dust{
+  position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;
+}
+.dust i{
+  position:absolute;bottom:-10px;width:4px;height:4px;border-radius:50%;
+  background:var(--gold);opacity:.32;
+  animation:floatUp linear infinite;
+}
+@keyframes floatUp{
+  0%{transform:translateY(0) translateX(0);opacity:0}
+  20%{opacity:.35}
+  80%{opacity:.22}
+  100%{transform:translateY(-105vh) translateX(24px);opacity:0}
+}
+
+/* รอยคราบแก้วกาแฟ */
+.coffee-stain{
+  position:fixed;pointer-events:none;z-index:0;border-radius:50%;
+  border:6px solid rgba(145,100,55,.09);
+  box-shadow:inset 0 0 18px rgba(145,100,55,.06);
+}
+.stain-1{width:170px;height:170px;top:90px;right:-42px;transform:rotate(14deg)}
+.stain-2{width:130px;height:130px;bottom:80px;left:-35px;border-width:4px;opacity:.8}
+
+a{color:inherit;text-decoration:none}
+
+/* Top Nav */
+.topbar{
+  position:sticky;top:0;z-index:30;
+  background:rgba(250,244,232,.9);
+  backdrop-filter:blur(8px);
+  border-bottom:2px dashed rgba(120,86,52,.28);
+  box-shadow:0 4px 14px rgba(95,66,38,.08);
+}
+.topbar-in{
+  max-width:1080px;margin:auto;padding:14px 24px;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+}
+.brand{
+  display:flex;align-items:center;gap:10px;
+  font-family:'Noto Serif Thai',serif;font-weight:700;font-size:1.15rem;
+  color:var(--ink);
+}
+.brand-dot{
+  width:12px;height:12px;background:var(--red);
+  border-radius:3px;transform:rotate(45deg);
+  border:1.5px solid var(--gold);box-shadow:0 2px 4px rgba(0,0,0,.15);
+}
+.nav-links{display:flex;align-items:center;gap:20px;font-size:.9rem;color:var(--muted)}
+.nav-links a{transition:color .2s}
+.nav-links a:hover{color:var(--red)}
+.nav-cta{
+  background:var(--red);
+  color:#fffaf0;border:1px solid #6b1d17;
+  padding:7px 20px;border-radius:var(--pill);font-weight:500;cursor:pointer;font-family:inherit;font-size:.88rem;
+  transition:all .2s ease;
+  box-shadow:0 3px 0 #5e1812;
+}
+.nav-cta:hover{background:var(--red-hover);transform:translateY(-1px)}
+@media(max-width:640px){.nav-links a.hide-sm{display:none}}
+
+main{position:relative;z-index:1;max-width:1080px;margin:auto;padding:34px 24px 96px}
+h1,h2,h3{
+  font-family:'Noto Serif Thai',serif;
+  font-weight:600;line-height:1.4;margin:10px 0;color:var(--ink);
+}
+button{
+  font:inherit;cursor:pointer;background:var(--paper);color:var(--ink);
+  border:1.5px solid rgba(110,78,46,.3);border-radius:var(--pill);padding:10px 24px;
+  transition:all .2s ease;
+}
+button:hover{border-color:var(--red);color:var(--red);background:#fff}
+
+/* แผ่นกระดาษ Scrapbook */
+.scrap-sheet{
+  position:relative;
+  background:
+    linear-gradient(175deg, #fffdf8 0%, var(--paper) 60%, var(--paper-warm) 100%);
+  border:1px solid rgba(115,82,48,.3);
+  border-radius:var(--r-md);
+  box-shadow:
+    inset 0 0 28px rgba(155,112,62,.12),
+    0 5px 0 -2px #efe1c6,
+    0 6px 0 -2px rgba(115,82,48,.22),
+    0 14px 28px rgba(90,60,30,.14);
+}
+/* รอยเย็บด้ายด้านในกรอบ */
+.stitched::after{
+  content:"";position:absolute;inset:10px;
+  border:1.5px dashed rgba(145,105,60,.28);
+  border-radius:calc(var(--r-md) - 6px);
+  pointer-events:none;
+}
+
+/* เทปกาววาชิ */
+.washi{
+  position:absolute;height:20px;width:74px;
+  background:repeating-linear-gradient(45deg, rgba(226,198,150,.82), rgba(226,198,150,.82) 6px, rgba(212,180,126,.82) 6px, rgba(212,180,126,.82) 12px);
+  border:1px solid rgba(145,108,60,.24);
+  box-shadow:0 2px 5px rgba(80,55,30,.14);
+  pointer-events:none;z-index:6;
+  clip-path:polygon(3% 0%, 97% 2%, 100% 96%, 94% 100%, 4% 98%, 0% 4%);
+}
+.washi.red{
+  background:repeating-linear-gradient(-45deg, rgba(168,62,52,.65), rgba(168,62,52,.65) 6px, rgba(140,40,32,.65) 6px, rgba(140,40,32,.65) 12px);
+}
+.washi-tl{top:-10px;left:18px;transform:rotate(-8deg)}
+.washi-tr{top:-10px;right:18px;transform:rotate(6deg)}
+.washi-mid{top:-11px;left:50%;transform:translateX(-50%) rotate(-2deg);width:90px}
+
+/* เข็มหมุดสีแดง */
+.pin{
+  position:absolute;top:-9px;left:50%;transform:translateX(-50%);
+  width:18px;height:18px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%, #d45549, #962b22 72%, #681912 100%);
+  border:1.5px solid #fff3dc;
+  box-shadow:0 4px 6px rgba(60,24,18,.28);
+  z-index:8;pointer-events:none;
+}
+
+/* ตราปั๊ม */
+.stamp{
+  display:inline-block;
+  border:2px dashed rgba(140,40,32,.55);
+  color:var(--red);background:rgba(140,40,32,.05);
+  font-family:'Noto Serif Thai',serif;font-size:.76rem;font-weight:600;
+  padding:4px 12px;border-radius:8px;letter-spacing:.06em;
+  transform:rotate(-3deg);
+}
+
+/* เส้นคั่นกระดาษฉีก */
+.torn-divider{
+  display:flex;align-items:center;justify-content:center;gap:14px;
+  margin:46px 0 34px;color:var(--gold);font-family:'Noto Serif Thai',serif;font-size:.9rem;letter-spacing:.12em;
+}
+.torn-divider::before,.torn-divider::after{
+  content:"";flex:1;height:1px;border-top:2px dashed rgba(168,123,50,.35);
+}
+
+/* Split Hero */
+.hero{
+  display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center;
+  min-height:68vh;padding:24px 0 44px;
+}
+.hero-copy{text-align:left}
+.eyebrow-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:6px;
+  color:var(--red);background:#fff;
+  border:1.5px solid rgba(140,40,32,.3);border-radius:var(--pill);
+  font-size:.82rem;font-weight:500;padding:4px 14px;
+  box-shadow:2px 3px 0 rgba(140,40,32,.1);
+}
+.hero h1{
+  font-size:clamp(2.2rem,4.2vw,3.15rem);margin:0 0 18px;
+  color:#2b1d12;
+}
+.hero p.lead{font-size:1.02rem;color:var(--muted);max-width:440px;margin:0 0 30px;line-height:1.85}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.go{
+  background:var(--red);
+  color:#fffaf0;font-size:1rem;font-weight:500;
+  padding:13px 34px;border:1.5px solid #6b1d17;border-radius:var(--pill);
+  box-shadow:0 4px 0 #5e1812, 0 8px 18px rgba(100,28,22,.18);
+}
+.go:hover{background:var(--red-hover);color:#fff;transform:translateY(-2px);box-shadow:0 6px 0 #5e1812}
+.ghost-link{
+  padding:12px 24px;border-radius:var(--pill);border:1.5px dashed rgba(110,78,46,.42);
+  background:rgba(255,252,245,.88);color:var(--ink);font-size:.94rem;transition:all .2s;cursor:pointer;
+}
+.ghost-link:hover{border-color:var(--red);color:var(--red);transform:translateY(-2px)}
+.hero-stats{
+  display:flex;gap:32px;margin-top:38px;padding-top:20px;
+  border-top:1.5px dashed rgba(110,78,46,.24);font-size:.84rem;color:var(--muted);
+}
+.hero-stats b{display:block;color:var(--ink);font-size:1.18rem;font-family:'Noto Serif Thai',serif;font-weight:700}
+
+/* Collage Board — หน้าคัมภีร์ซ้อนแผนที่โบราณ + วงยันต์ 2 ชั้น */
+.hero-stage{
+  position:relative;
+  min-height:460px;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(255,248,232,.72) 0%, rgba(225,205,168,.55) 68%, rgba(196,168,122,.45) 100%),
+    repeating-linear-gradient(45deg, transparent, transparent 22px, rgba(140,100,55,.06) 23px),
+    repeating-linear-gradient(-45deg, transparent, transparent 22px, rgba(140,100,55,.06) 23px),
+    var(--kraft);
+  border:none;
+  border-radius:var(--r-lg);
+  box-shadow:
+    inset 0 0 38px rgba(105,70,34,.22),
+    inset 0 0 0 2px rgba(140,40,32,.22),
+    inset 0 0 0 10px rgba(255,250,240,.32),
+    inset 0 0 0 11px rgba(168,123,50,.45),
+    0 16px 34px rgba(85,55,26,.16);
+  overflow:visible;
+}
+.hero-stage::before{
+  content:"";
+  position:absolute;inset:8px -8px -8px 8px;
+  background:linear-gradient(145deg, #efe1c6, #d9c095);
+  border:1px solid rgba(115,82,48,.28);
+  border-radius:var(--r-lg);
+  transform:rotate(2.4deg);
+  z-index:-1;
+  box-shadow:0 12px 26px rgba(70,46,22,.16);
+}
+.hero-stage::after{
+  content:"❖ ✦ ❖";
+  position:absolute;bottom:14px;left:50%;transform:translateX(-50%);
+  color:var(--red);font-size:.78rem;letter-spacing:.35em;opacity:.45;
+  font-family:'Noto Serif Thai',serif;pointer-events:none;z-index:1;
+}
+.sacred-ring{
+  position:absolute;top:50%;left:50%;width:380px;height:380px;
+  transform:translate(-50%,-50%);
+  border:1.5px dashed rgba(140,40,32,.32);border-radius:50%;
+  pointer-events:none;z-index:1;
+  animation:spinSlow 55s linear infinite;
+  box-shadow:0 0 0 14px rgba(168,123,50,.06);
+}
+.sacred-ring::before{
+  content:"";position:absolute;inset:26px;
+  border:1.5px solid rgba(168,123,50,.38);border-radius:50%;
+}
+.sacred-ring::after{
+  content:"";position:absolute;inset:54px;
+  border:1px dashed rgba(140,40,32,.24);
+  transform:rotate(45deg);
+}
+@keyframes spinSlow{
+  from{transform:translate(-50%,-50%) rotate(0deg)}
+  to{transform:translate(-50%,-50%) rotate(360deg)}
+}
+.hero-tile{
+  position:absolute;
+  display:flex;flex-direction:column;align-items:center;
+  background:#fffdf8;padding:7px 7px 10px;
+  border:1px solid rgba(120,86,52,.32);border-radius:10px;
+  box-shadow:0 8px 18px rgba(80,52,26,.18);
+  transition:border-color .25s ease, transform .35s cubic-bezier(.22,1,.36,1), z-index 0s;
+  cursor:pointer;
+}
+.hero-tile::before{
+  content:"";position:absolute;top:-8px;left:50%;transform:translateX(-50%) rotate(-2deg);
+  width:44px;height:14px;border-radius:2px;
+  background:rgba(232,208,162,.85);border:1px solid rgba(155,120,70,.22);
+  box-shadow:0 1px 3px rgba(0,0,0,.08);z-index:2;pointer-events:none;
+}
+.hero-tile.t-main::before{
+  background:rgba(140,40,32,.72);
+  border-color:rgba(95,22,18,.35);
+  width:52px;height:16px;
+}
+.hero-tile.t-tl::before,
+.hero-tile.t-br::before{
+  background:rgba(168,123,50,.65);
+}
+.hero-tile:hover{z-index:10;border-color:var(--red);transform:scale(1.06) rotate(0deg)!important}
+.hero-tile .art-frame{width:100%;aspect-ratio:1/1;border-radius:6px}
+.hero-tile span{
+  display:block;width:100%;text-align:center;margin-top:6px;
+  color:var(--ink);font-family:'Noto Serif Thai',serif;
+  font-size:.78rem;font-weight:600;line-height:1.3;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.t-main{width:46%;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-1deg);z-index:4;border-color:var(--red);border-width:1.5px}
+.t-main:hover{transform:translate(-50%,-50%) scale(1.06)!important}
+.t-tl{width:29%;top:18px;left:18px;transform:rotate(-6deg);z-index:2}
+.t-tr{width:29%;top:18px;right:18px;transform:rotate(5deg);z-index:2}
+.t-bl{width:29%;bottom:18px;left:18px;transform:rotate(4deg);z-index:3}
+.t-br{width:29%;bottom:18px;right:18px;transform:rotate(-5deg);z-index:3}
+
+@media(max-width:860px){
+  .hero{grid-template-columns:1fr;text-align:center;min-height:auto;padding-top:16px;gap:36px}
+  .hero-copy{text-align:center}
+  .eyebrow-row,.hero-actions,.hero-stats{justify-content:center}
+  .hero p.lead{margin-left:auto;margin-right:auto}
+  .hero-stage{min-height:360px;max-width:440px;width:100%;margin:auto}
+  .sacred-ring{width:290px;height:290px}
+}
+
+/* Image Frame */
+.art-frame{
+  position:relative;width:100%;aspect-ratio:1/1;
+  background:#2b1e14;border-radius:var(--r-sm);
+  border:1px solid rgba(115,82,50,.28);overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+}
+.art-frame img{
+  width:100%;height:100%;object-fit:cover;display:block;
+  transition:transform .4s cubic-bezier(.22,1,.36,1);
+}
+.art-fallback{
+  padding:16px;text-align:center;color:#f3e8d2;
+  font-family:'Noto Serif Thai',serif;
+}
+.art-fallback small{
+  display:block;margin-top:6px;font-family:'IBM Plex Sans Thai',sans-serif;
+  font-size:.72rem;color:#d6c09d;
+}
+
+/* About Band */
+.about-band{
+  max-width:780px;
+  padding:42px 44px;
+  margin:20px auto 36px;
+  text-align:center;
+}
+.about-band h2{margin:0 0 14px;font-size:1.5rem;color:var(--red)}
+.about-band p{margin:0 0 12px;color:var(--muted);font-size:.96rem;line-height:1.9}
+.about-band p:last-child{margin-bottom:0}
+@media(max-width:640px){.about-band{padding:32px 24px}}
+
+/* Parade Strip */
+.parade-wrap{margin:24px 0 40px}
+.parade{
+  display:flex;gap:14px;overflow-x:auto;padding:14px 4px 18px;
+  scrollbar-width:thin;scrollbar-color:var(--gold) transparent;
+}
+.parade-item{
+  flex:0 0 112px;text-align:center;font-size:.8rem;color:var(--ink);
+  cursor:pointer;transition:transform .2s ease,border-color .2s;
+  background:#fffdf8;padding:6px 6px 10px;
+  border-radius:10px;border:1px solid var(--line);
+  box-shadow:0 5px 12px rgba(90,60,30,.1);
+}
+.parade-item:nth-child(odd){transform:rotate(-1.5deg)}
+.parade-item:nth-child(even){transform:rotate(1.5deg)}
+.parade-item:hover{transform:translateY(-6px) rotate(0deg);color:var(--red);border-color:var(--red)}
+.parade-item .art-frame{margin-bottom:6px;border-radius:6px}
+
+/* Filter Bar */
+.section-head{
+  display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:16px;
+  margin:10px 0 28px;
+}
+.section-head h2{margin:0;font-size:1.65rem}
+.section-head p{margin:4px 0 0;color:var(--muted);font-size:.92rem}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.filter-btn{
+  padding:6px 16px;font-size:.84rem;border-radius:var(--pill);
+  border:1.5px solid rgba(115,82,50,.28);background:#fffdf8;color:var(--muted);
+}
+.filter-btn.on,.filter-btn:hover{
+  border-color:var(--red);color:#fffaf0;background:var(--red);
+}
+
+/* Cards Grid */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:28px;align-items:stretch}
+.c{
+  position:relative;cursor:pointer;display:flex;flex-direction:column;
+  background:#fffdf8;border:1px solid rgba(120,86,52,.28);border-radius:14px;
+  padding:20px 16px 20px;
+  box-shadow:
+    inset 0 0 18px rgba(160,120,75,.07),
+    0 9px 20px rgba(90,60,30,.12);
+  transition:transform .25s ease,border-color .25s ease;
+}
+.c:nth-child(3n+1){transform:rotate(-0.8deg)}
+.c:nth-child(3n+2){transform:rotate(0.7deg)}
+.c:nth-child(3n){transform:rotate(-0.4deg)}
+.c:hover{transform:translateY(-6px) rotate(0deg)!important;border-color:var(--red);z-index:5}
+.c:hover .art-frame img{transform:scale(1.04)}
+.c h3{margin:14px 0 4px;font-size:1.18rem;text-align:center;color:var(--red)}
+.c .c-tag{text-align:center;font-size:.76rem;color:var(--gold);margin:0 0 8px;font-weight:600}
+.c .c-desc{font-size:.86rem;text-align:center;color:var(--muted);margin:0;line-height:1.65}
+
+/* Quiz View */
+#quiz{
+  max-width:650px;margin:28px auto;padding:52px 34px 40px;text-align:center;
+  animation:fadeUp .35s ease;
+}
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(12px)}
+  to{opacity:1;transform:translateY(0)}
+}
+#quiz .art-frame{max-width:290px;margin:18px auto;border:3px solid #fffdf8;border-radius:10px;box-shadow:0 8px 20px rgba(80,52,26,.18)}
+#quiz h2{font-size:1.32rem;line-height:1.6;margin:16px 0 8px;color:#2b1d12}
+
+/* ป้ายหัวข้อข้อคำถามแบบสมุดบันทึกโบราณ (แทนวงกลมแดง + หน้า X จาก 12) */
+.chapter-tag{
+  display:inline-flex;align-items:center;gap:12px;
+  color:var(--gold);font-family:'Noto Serif Thai',serif;
+  font-size:.9rem;font-weight:600;letter-spacing:.08em;
+  margin:0 auto 18px;padding:6px 20px;
+  border-top:1.5px solid rgba(168,123,50,.4);
+  border-bottom:1.5px solid rgba(168,123,50,.4);
+  background:rgba(168,123,50,.06);
+}
+.chapter-tag b{
+  color:var(--red);font-weight:700;
+}
+
+.progress{height:8px;background:rgba(115,82,50,.14);border-radius:var(--pill);overflow:hidden;margin:0 auto 28px;max-width:460px}
+.progress b{display:block;height:100%;background:linear-gradient(90deg,var(--red),var(--gold));border-radius:var(--pill);transition:width .35s cubic-bezier(.22,1,.36,1)}
+.choices{display:flex;flex-direction:column;gap:12px;margin:28px 0;text-align:left}
+.choice-btn{
+  width:100%;text-align:left;padding:15px 20px;border-radius:14px;
+  border:1.5px solid rgba(115,82,50,.24);background:#fffdf8;color:var(--ink);
+  font-size:.95rem;line-height:1.65;cursor:pointer;
+  transition:all .18s ease;display:flex;align-items:flex-start;gap:12px;
+  box-shadow:0 3px 0 rgba(115,82,50,.08);
+}
+.choice-btn::before{
+  content:"✎";color:var(--gold);font-size:.95rem;line-height:1.65;flex-shrink:0;
+}
+.choice-btn:hover{border-color:var(--red);color:var(--red);background:#fff;transform:translateX(4px)}
+.choice-btn.on{border-color:var(--red);background:var(--red);color:#fffaf0;transform:scale(.99);box-shadow:none}
+.choice-btn.on::before{color:#fffaf0}
+
+/* Axis Bars */
+.axis-card{max-width:460px;margin:12px auto;padding:12px 16px;border-radius:var(--r-sm);background:#fffdf8;border:1px dashed var(--line)}
+.axis-row{display:flex;justify-content:space-between;align-items:center;font-size:.86rem;margin-bottom:8px;gap:8px}
+.axis-row span{color:var(--muted)}
+.axis-row span.win{color:var(--ink);font-weight:600}
+.axis-track{display:flex;height:7px;border-radius:var(--pill);background:rgba(115,82,50,.12);overflow:hidden}
+.axis-fill-l{background:var(--red);height:100%;transition:width .6s ease}
+.axis-fill-r{background:var(--gold);height:100%;transition:width .6s ease}
+.axis-note{font-size:.76rem;color:var(--muted);text-align:center;margin-top:6px}
+
+.result-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:24px}
+.btn-share{background:var(--red);color:#fffaf0;border-color:var(--red);box-shadow:0 3px 0 #5e1812}
+.btn-share:hover{background:var(--red-hover);border-color:var(--red-hover);color:#fff}
+
+.mbti-hint{font-size:.76rem;color:var(--muted);opacity:.78;margin-top:16px;text-align:center!important;letter-spacing:.04em}
+.lore-box{
+  text-align:left;font-size:.9rem;margin-top:18px;padding:16px 18px;
+  border-radius:var(--r-sm);background:#fff9ec;
+  border:1.5px dashed rgba(168,123,50,.35);color:var(--muted);
+}
+.lore-title{color:var(--red);font-family:'Noto Serif Thai',serif;font-weight:600;margin:0 0 8px;font-size:.96rem}
+.result-detail p{text-align:left;font-size:.9rem;color:var(--muted);margin:10px 0}
+.result-detail p b{color:var(--ink);font-weight:600}
+
+/* Modal */
+.modal-bg{
+  position:fixed;inset:0;z-index:50;background:rgba(68,46,26,.45);
+  backdrop-filter:blur(5px);display:flex;align-items:center;justify-content:center;
+  padding:20px;animation:fadeIn .2s ease;
+}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.modal-card{
+  max-width:480px;width:100%;max-height:88vh;overflow-y:auto;padding:34px 24px 26px;
+  position:relative;animation:fadeUp .25s ease;
+}
+.modal-close{
+  position:absolute;top:14px;right:14px;width:36px;height:36px;padding:0;
+  border-radius:var(--pill);display:flex;align-items:center;justify-content:center;
+  font-size:1.1rem;color:var(--ink);background:#fffdf8;z-index:8;
+}
+.modal-card .art-frame{max-width:260px;margin:0 auto 14px;border-radius:10px;border:3px solid #fff;box-shadow:0 8px 18px rgba(80,52,26,.16)}
+.modal-card h3{text-align:center;color:var(--red);font-size:1.4rem;margin:4px 0 12px}
+
+/* Toast */
+.toast{
+  position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(20px);
+  background:var(--ink);color:#fffaf0;border:1px solid var(--gold);
+  padding:10px 22px;border-radius:var(--pill);font-size:.86rem;
+  opacity:0;pointer-events:none;transition:all .25s ease;z-index:60;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+footer{text-align:center;margin-top:72px;color:var(--muted);border-top:2px dashed var(--line);padding-top:24px;font-size:.84rem}
+[hidden]{display:none!important}
+</style></head><body>
+
+<!-- ละอองทองลอยเบา ๆ -->
+<div class="dust" id="dust"></div>
+
+<!-- รอยคราบกาแฟประดับมุมจอ -->
+<div class="coffee-stain stain-1"></div>
+<div class="coffee-stain stain-2"></div>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a href="#" class="brand" id="brandHome"><span class="brand-dot"></span><span>บันทึกหิมพานต์</span></a>
+    <nav class="nav-links">
+      <a href="#about" class="hide-sm">ปฐมบท</a>
+      <a href="#encyclopedia" class="hide-sm">สมุดภาพ 16 ตน</a>
+      <button class="nav-cta go-trigger">เปิดบันทึกผจญภัย</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div id="home">
+  <section class="hero">
+    <div class="hero-copy">
+      <div class="eyebrow-row">
+        <span class="eyebrow">แบบจำลองสถานการณ์</span>
+       
+      </div>
+      <h1>คุณคือสัตว์หิมพานต์<br>ตัวไหนในป่านี้</h1>
+      <p class="lead">เมื่อคุณและแก๊งเพื่อนหลุดเข้าไปติดอยู่ในป่าหิมพานต์ การตัดสินใจตลอด 12 เหตุการณ์จะเผยให้เห็นว่าจิตวิญญาณของคุณต้องกับสัตว์หิมพานต์ตนใด</p>
+      <div class="hero-actions">
+        <button class="go go-trigger">เปิดหน้าแรกผจญภัย</button>
+        <a href="#encyclopedia" class="ghost-link">ชมสมุดภาพ 16 ตน</a>
+      </div>
+      <div class="hero-stats">
+        <div><b>12 ข้อ</b><span>ผจญภัย ~2 นาที</span></div>
+        <div><b>16 ตน</b><span>อิงตำราไตรภูมิ</span></div>
+      </div>
+    </div>
+
+    <div class="hero-stage" id="heroStage" aria-label="ตัวอย่างสัตว์หิมพานต์"></div>
+  </section>
+
+  <div class="torn-divider">✦ ❖ ✦</div>
+
+  <section class="about-band scrap-sheet stitched" id="about">
+    <div class="washi washi-tl red"></div>
+    <div class="washi washi-tr"></div>
+    <h2>ปฐมบทแห่งป่าหิมพานต์</h2>
+    <p>ป่าหิมพานต์เป็นป่าในตำนานตามคติพุทธและพราหมณ์ เชื่อว่าตั้งอยู่เชิงเขาพระสุเมรุในดินแดนชมพูทวีป มีสระน้ำใหญ่ศักดิ์สิทธิ์ทั้งเจ็ด อันมี<b>สระอโนดาต</b>เป็นสำคัญ น้ำใสสะอาดจนมองเห็นก้อนกรวดและฝูงปลาสีทอง</p>
+    <p>ภายในป่าเต็มไปด้วยพรรณไม้แปลกตาอย่าง<b>ต้นมักกะลีผล</b>และดอกไม้วิเศษ รวมถึงเป็นที่พำนักของสัตว์หิมพานต์หลากสายพันธุ์ ทั้งสัตว์ปีก สัตว์น้ำ และสัตว์ผสมในจินตนาการ ซึ่งช่างไทยแต่โบราณนิยมถ่ายทอดไว้ในจิตรกรรมฝาผนัง สมุดข่อย และงานประดับพระเมรุมาศ</p>
+  </section>
+
+  <section class="parade-wrap">
+    <div class="parade" id="parade"></div>
+  </section>
+
+  <div class="torn-divider">สมุดภาพ 16 ตน</div>
+
+  <section id="encyclopedia">
+    <div class="section-head">
+      <div>
+        <h2>สมุดภาพสัตว์หิมพานต์ทั้ง 16</h2>
+        <p>คลิกที่การ์ดแต่ละตนเพื่อเปิดอ่านบันทึกตำนาน</p>
+      </div>
+      <div class="filters" id="filters">
+        <button class="filter-btn on" data-f="all">ทั้งหมด</button>
+        <button class="filter-btn" data-f="sky">สายเวหา</button>
+        <button class="filter-btn" data-f="water">สายบาดาล</button>
+        <button class="filter-btn" data-f="land">สายพนา</button>
+      </div>
+    </div>
+    <div class="grid" id="all"></div>
+  </section>
+
+  <footer>
+    <p>นิทานและการจัดกลุ่มอุปนิสัยเป็นการตีความเชิงสร้างสรรค์ เพื่อความเพลิดเพลินและการสำรวจตนเอง</p>
+  </footer>
+</div>
+
+<div class="scrap-sheet stitched" id="quiz" hidden></div>
+</main>
+
+<!-- Modal -->
+<div class="modal-bg" id="modal" hidden>
+  <div class="modal-card scrap-sheet">
+    <div class="washi washi-mid red"></div>
+    <button class="modal-close" id="modalClose" aria-label="ปิด">✕</button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// สร้างละอองทองลอยเบา ๆ
+const dustEl=document.getElementById('dust');
+for(let j=0;j<16;j++){
+  const sp=document.createElement('i');
+  sp.style.left=Math.random()*100+'%';
+  sp.style.animationDuration=(12+Math.random()*16)+'s';
+  sp.style.animationDelay=(-Math.random()*20)+'s';
+  const sz=(2.5+Math.random()*3.5)+'px';
+  sp.style.width=sz;sp.style.height=sz;
+  dustEl.appendChild(sp);
+}
+
+const D=[
+["INTJ","พญานาค","สุขุม ลึกซึ้ง คิดอย่างเป็นระบบ และมองการณ์ไกล มักวางแผนชีวิตไว้อย่างรอบคอบก่อนลงมือ","กลยุทธ์ การวางแผนระยะยาว และความมั่นคง","water"],
+["INTP","มกร","ช่างสังเกต ใคร่รู้ และตั้งคำถามกับกรอบเดิมเสมอ ถนัดเชื่อมโยงแนวคิดที่ต่างกันให้เกิดสิ่งใหม่","การศึกษา การวิเคราะห์ และความคิดสร้างสรรค์","water"],
+["ENTJ","ไกรสรราชสีห์","เด็ดขาด ชัดเจน มองภาพรวมได้แม่นยำ รู้วิธีจัดวางคนและนำพาทีมไปสู่จุดหมาย","การบริหาร ภาวะผู้นำ และความสำเร็จ","land"],
+["ENTP","เหมราอัสดร","คล่องแคล่ว ช่างเจรจา ชอบถกเปลี่ยนมุมมอง และมีไหวพริบในการปรับตัวต่อสถานการณ์","การต่อรอง โอกาสใหม่ และนวัตกรรม","land"],
+["INFJ","กิเลน","ละเอียดอ่อน มีจุดยืนแน่วแน่ เข้าใจความรู้สึกและแรงจูงใจของผู้อื่นได้อย่างถ่องแท้","ความสงบทางใจ การให้คำปรึกษา และงานที่สร้างคุณค่า","land"],
+["INFP","กินรี","อ่อนโยน ช่างจินตนาการ ซื่อตรงต่อความรู้สึก และให้ความสำคัญกับความหมายในชีวิต","ศิลปะ งานเขียน และความรักที่ลึกซึ้ง","sky"],
+["ENFJ","หงส์","อบอุ่น สง่างาม มีศิลปะในการโน้มน้าวใจ และชอบส่งเสริมให้คนรอบข้างเติบโตไปพร้อมกัน","มิตรภาพ การถ่ายทอดความรู้ และแรงบันดาลใจ","sky"],
+["ENFP","นกการเวก","เปิดกว้าง มีชีวิตชีวา สื่อสารอย่างมีเสน่ห์ และเปี่ยมด้วยแรงบันดาลใจใหม่อยู่เสมอ","การสื่อสาร เสน่ห์ และงานสร้างสรรค์","sky"],
+["ISTJ","คชสีห์","หนักแน่น ซื่อตรง รับผิดชอบสูง รักษาคำมั่น และทำงานเป็นขั้นตอนอย่างน่าเชื่อถือ","ความมั่นคงในหน้าที่ และการจัดการระบบ","land"],
+["ISFJ","คชปักษา","เอาใจใส่ อดทน และคอยดูแลปกป้องคนใกล้ชิดอย่างเงียบ ๆ ด้วยความเมตตา","ครอบครัว การดูแล และความสัมพันธ์ที่ยั่งยืน","sky"],
+["ESTJ","ครุฑ","ตรงไปตรงมา เด็ดเดี่ยว จัดการเรื่องซับซ้อนให้เรียบร้อยได้ไว และยึดมั่นในความเที่ยงธรรม","เกียรติยศ ตำแหน่งหน้าที่ และความเป็นระเบียบ","sky"],
+["ESFJ","กุญชรวารี","อัธยาศัยดี ใส่ใจความเป็นอยู่ของผู้อื่น และช่วยสร้างบรรยากาศที่กลมเกลียวในหมู่คณะ","ความอุดมสมบูรณ์ มิตรภาพ และการประสานงาน","water"],
+["ISTP","สกุณไกรสร","นิ่ง คล่องตัว แก้ปัญหาเฉพาะหน้าได้แม่นยำ และเรียนรู้ได้ดีที่สุดจากการลงมือทำจริง","ทักษะเฉพาะทาง การแก้สถานการณ์ และความแคล้วคลาด","sky"],
+["ISFP","อัปสรสีหะ","รักอิสระ มีรสนิยมทางศิลปะ อ่อนโยนในท่าที แต่แฝงความหนักแน่นและกล้าหาญอยู่ภายใน","ความงาม ศิลปะ และการใช้ชีวิตในแบบของตน","land"],
+["ESTP","ดุรงคไกรสร","ว่องไว กล้าเผชิญความท้าทาย ตัดสินใจฉับไว และรับมือกับความไม่แน่นอนได้อย่างดี","การเดินทาง การแข่งขัน และโอกาสที่ผ่านเข้ามาเร็ว","land"],
+["ESFP","มยุระคนธรรพ์","ร่าเริง มีเสน่ห์ รักเสียงดนตรีและบรรยากาศที่มีชีวิตชีวา สร้างรอยยิ้มให้คนรอบข้างได้ง่าย","ความนิยม ชื่อเสียง และศิลปะการแสดง","sky"]];
+
+const IMG = {
+  INTJ: "image/imagesINTJ.jpeg",
+  INTP: "image/imagesINTP.jpeg",
+  ENTJ: "image/imagesENTJ.jpeg",
+  ENTP: "image/imagesENTP.jpeg",
+  INFJ: "image/imagesINFJ.jpeg",
+  INFP: "image/imagesINFP.jpeg",
+  ENFJ: "image/imagesENFJ.jpeg",
+  ENFP: "image/imagesENFP.jpeg",
+  ISTJ: "image/imagesISTJ.jpeg",
+  ISFJ: "image/imagesISFJ.jpeg",
+  ESTJ: "image/imagesESTJ.jpeg",
+  ESFJ: "image/imagesESFJ.jpeg",
+  ISTP: "image/imagesISTP.jpeg",
+  ISFP: "image/imagesISFP.jpeg",
+  ESTP: "image/imagesESTP.jpeg",
+  ESFP: "image/imagesESFP.jpeg"
+};
+
+function art(d, small=false){
+  const code = d[0], name = d[1];
+  const src = IMG[code];
+  const fb = small
+    ? `this.outerHTML='<div class=art-fallback style=font-size:.78rem>${name}</div>'`
+    : `this.outerHTML='<div class=art-fallback>${name}<small>ไม่พบไฟล์ ${src}</small></div>'`;
+  return `<div class="art-frame"><img src="${src}" alt="${name}" loading="lazy" onerror="${fb}"></div>`;
+}
+
+const K={
+INTJ:['นาคและสัตว์น้ำ (สัตว์กึ่งเทพผู้ครองบาดาล)','การพิทักษ์ ความมั่งคั่ง และปัญญาอันลุ่มลึก','ตามคติพุทธและพราหมณ์ พญานาคเป็นกึ่งเทพผู้ครองเมืองบาดาล เชื่อว่ามีฤทธิ์แปลงกายและควบคุมน้ำฝน รวมถึงความอุดมสมบูรณ์ ในงานสถาปัตยกรรมไทยนิยมปั้นพญานาคเป็นราวบันไดวัดและซุ้มประตู เพื่อคุ้มครองศาสนสถานและเชื่อมโลกมนุษย์กับสวรรค์','มีหงอนเปลวเพลิง ลำตัวมีเกล็ดงดงาม ขดตัวหรือแผ่พังพาน'],
+INTP:['สัตว์น้ำผสม (หัวจระเข้ งวงช้าง หางปลา)','การผสานศาสตร์ต่าง ๆ เพื่อสร้างสิ่งใหม่','มกรเป็นสัตว์หิมพานต์ที่มีรากจากคติอินเดียโบราณ ถือเป็นพาหนะของพระแม่คงคา ลักษณะเด่นคือการผสมผสานอวัยวะของสัตว์หลายชนิด ทั้งศีรษะจระเข้ งวงช้าง และหางปลา ในศิลปะไทยมักพบเป็นมกรคายนาคตามราวบันไดและหน้าบันพระอุโบสถ','มีปากและเขี้ยวแบบจระเข้ ปลายจมูกมีงวงช้าง ลำตัวและหางเป็นปลา'],
+ENTJ:['ตระกูลราชสีห์ (หนึ่งในพญาสิงห์สี่ตระกูล)','ความสง่างาม อำนาจ และความเป็นธรรม','ไกรสรราชสีห์เป็นหนึ่งในราชสีห์สี่ตระกูลตามคติไตรภูมิ พรรณนาว่ามีผิวกายสีขาวบริสุทธิ์ ริมฝีปาก เล็บ ปลายเท้า และหางสีแดงชาด ช่างไทยนิยมนำมาใช้เป็นสัญลักษณ์ของภาวะผู้นำและพระราชอำนาจในงานประดับพระเมรุมาศ','กายสีขาวบริสุทธิ์ ปาก หาง และอุ้งเท้าสีแดงชาด แผงคอเป็นลายกนก'],
+ENTP:['ม้าผสมหงส์ (หัวหงส์ ร่างม้าศึก)','ความว่องไว ไหวพริบ และการสื่อสาร','ชื่อเกิดจากการรวมคำว่า "เหม" (หงส์หรือทอง) กับ "อัสดร" (ม้า) สะท้อนจินตนาการของช่างไทยที่ผสานความสง่างามของหงส์เข้ากับความปราดเปรียวของม้า มักปรากฏในสมุดข่อยตำราสัตว์หิมพานต์และจิตรกรรมฝาผนัง','ศีรษะและจะงอยปากเป็นหงส์ ลำตัวและขาแบบม้าศึก'],
+INFJ:['สัตว์กีบผสมมังกร (เขากวาง เกล็ดมังกร กีบกวาง)','ความเมตตา ปัญญา และลางดีแห่งบ้านเมือง','กิเลนมีต้นทางจากคติจีนโบราณ (ฉีหลิน) ก่อนผสมผสานเข้ากับศิลปะไทย เชื่อว่าเป็นสัตว์มงคลที่เปี่ยมเมตตา ไม่เหยียบย่ำหญ้าหรือแมลงตัวเล็ก ๆ นิยมประดับซุ้มทวาร ลายรดน้ำ และตู้พระไตรปิฎก','มีเขากวาง ลำตัวมีเกล็ดแบบมังกร มีหนวดยาว เท้าเป็นกีบกวาง'],
+INFP:['ครึ่งคนครึ่งนก (ท่อนบนเป็นนาง ท่อนล่างเป็นนก)','ความรักที่มั่นคง ความอ่อนโยน และศิลปะ','กินรีและกินนรเป็นชาวสวรรค์ชั้นจาตุมหาราชิกา อาศัยบริเวณเชิงเขาไกรลาสใกล้สระอโนดาต ชำนาญการฟ้อนรำและขับร้อง ปรากฏเด่นชัดในวรรณคดีชาดกเรื่องพระสุธน-มโนราห์','ท่อนบนเป็นสตรีทรงเครื่องประดับ ท่อนล่างมีปีกและหางนก'],
+ENFJ:['สัตว์ปีกชั้นสูง (พาหนะแห่งพระพรหม)','ความสง่างาม ปัญญา และการนำทาง','หงส์ถือเป็นสัตว์ปีกชั้นสูงในคติพราหมณ์และพุทธ เป็นพาหนะของพระพรหม เชื่อว่าหงส์สามารถแยกน้ำนมออกจากน้ำได้ จึงเปรียบเสมือนผู้มีปัญญาแยกแยะความจริงออกจากสิ่งลวงตา','ลำคอยาวสง่างาม หงอนและปลายหางอ่อนช้อยเป็นลายกนกเปลว'],
+ENFP:['สัตว์ปีกแห่งสรวงสวรรค์ (บินสูงเหนือเมฆ)','เสียงไพเราะ พลังชีวิต และแรงบันดาลใจ','นกการเวกเป็นนกในป่าหิมพานต์ที่บินสูงเหนือหมู่เมฆ คติไตรภูมิพรรณนาว่าเสียงร้องของมันไพเราะจับใจจนสรรพสัตว์ต้องหยุดฟัง ในวรรณคดีมักเปรียบเทียบกับเสียงอันไพเราะลึกซึ้ง','ขนปีกสีสันงดงาม หางยาวพลิ้วไหวในท่าขับขาน'],
+ISTJ:['ตระกูลสิงห์ผสมช้าง (หัวช้าง ร่างราชสีห์)','พละกำลัง ความซื่อตรง และความมั่นคง','คชสีห์ผสานความแข็งแกร่งของช้างเข้ากับความสง่างามของราชสีห์ ในสมัยโบราณถูกกำหนดให้เป็นตราประจำตำแหน่งสมุหพระกลาโหม และสืบทอดเป็นเครื่องหมายของกระทรวงกลาโหมจนถึงปัจจุบัน','ศีรษะและงวงเป็นช้างมีงา ลำตัว กรงเล็บ และหางเป็นราชสีห์'],
+ISFJ:['ช้างผสมนก (หัวช้าง มีปีกและหางนก)','การคุ้มครองปกป้องอย่างรอบด้าน','ชื่อมาจากคำว่า "คช" (ช้าง) และ "ปักษา" (นก) รวมความหนักแน่นอบอุ่นของช้างเข้ากับความคล่องตัวของสัตว์ปีก เป็นสัญลักษณ์ของการดูแลและพิทักษ์สิ่งที่รักทั้งบนผืนดินและท้องฟ้า','ศีรษะและงวงแบบช้าง มีปีกกว้างและหางแบบพญานก'],
+ESTJ:['กึ่งเทพครึ่งนก (ปีกกว้าง จะงอยปาก ทรงชฎา)','อำนาจอันเที่ยงธรรม เกียรติยศ และความซื่อสัตย์','พญาครุฑเป็นพาหนะของพระนารายณ์ เปี่ยมด้วยฤทธานุภาพ ความกตัญญู และความซื่อสัตย์สุจริต ตราพระครุฑพ่าห์จึงถูกนำมาใช้เป็นพระราชลัญจกรและตราแผ่นดินของประเทศไทย','กายท่อนบนเป็นมนุษย์ทรงชฎา จะงอยปากแหลม ปีกกว้างทรงพลัง'],
+ESFJ:['ช้างน้ำ (หัวช้าง ลำตัวช่วงล่างและหางปลา)','ความร่มเย็น ความอุดมสมบูรณ์ และมิตรไมตรี','ชื่อมาจาก "กุญชร" (ช้าง) และ "วารี" (น้ำ) ตามตำราว่าเป็นช้างขนาดเล็กที่อาศัยอยู่ในสระน้ำกลางป่า นำพาความชุ่มฉ่ำและความร่มเย็นมาสู่ผู้พบเห็น','ศีรษะและขาหน้าเป็นช้าง ลำตัวช่วงล่างมีเกล็ด ครีบ และหางปลา'],
+ISTP:['ตระกูลสิงห์ผสมนก (หัวนกมีปีก ร่างราชสีห์)','ความคล่องแคล่ว สายตาเฉียบคม และความกล้าหาญ','สกุณไกรสรเกิดจากการรวม "สกุณ" (นก) กับ "ไกรสร" (สิงห์) เคลื่อนไหวได้รวดเร็วทั้งบนผืนดินและกลางอากาศ มักพบในสมุดข่อยตำราสัตว์หิมพานต์และงานสถาปัตยกรรมสำคัญ','ศีรษะเป็นนกผู้ล่ามีจะงอยปาก ลำตัวแบบสิงห์ พร้อมปีก'],
+ISFP:['ครึ่งนางครึ่งสิงห์ (ท่อนบนเป็นนางฟ้า ท่อนล่างเป็นสิงห์)','ความอ่อนช้อยทางศิลปะที่ผสานความกล้าหาญ','รวมคำว่า "อัปสร" (นางฟ้า) กับ "สีหะ" (สิงห์) สะท้อนสมดุลระหว่างความละมุนละไมทางศิลปะ จิตใจอ่อนโยน และพลังความกล้าหาญภายใน','ท่อนบนเป็นนางฟ้าทรงเครื่อง ท่อนล่างเป็นลำตัวและเท้าสิงห์'],
+ESTP:['ตระกูลสิงห์ผสมม้า (หัวม้า ร่างราชสีห์)','ความเร็ว พลังการลุย และการก้าวไปข้างหน้า','ดุรงคไกรสรมาจาก "ดุรงค์" (ม้า) และ "ไกรสร" (สิงห์) ช่างไทยมักวาดให้อยู่ในท่าโจนทะยาน เพื่อสื่อถึงความมีชีวิตชีวา การเดินทาง และจังหวะโอกาสที่รวดเร็ว','ศีรษะและลำคอเป็นม้าศึก ลำตัวและอุ้งเท้าเป็นราชสีห์'],
+ESFP:['ครึ่งคนครึ่งนกยูง (หางนกยูงรำแพน ถือเครื่องดนตรี)','ความรื่นเริง เสน่ห์ทางศิลปะ และเสียงดนตรี','ชื่อมาจาก "มยุระ" (นกยูง) และ "คนธรรพ์" (เทวดาแห่งดนตรี) เสียงดนตรีของมยุระคนธรรพ์ช่วยสร้างความรื่นรมย์ไปทั่วป่าหิมพานต์','มีหางนกยูงแผ่รำแพนงดงาม มักถือขลุ่ยหรือพิณ']};
+
+const info=d=>{
+  const [f,m,c,tr]=K[d[0]];
+  return `${art(d)}<h3>${d[1]}</h3>
+  <div class="result-detail">
+    <p><b>สายพันธุ์:</b> ${f}<br><b>ความหมาย:</b> ${m}<br><b>อุปนิสัย:</b> ${d[2]}<br><b>เด่นในด้าน:</b> ${d[3]}</p>
+  </div>
+  <div class="lore-box">
+    <p class="lore-title">ตำนานและเกร็ดความรู้</p>
+    <p style="margin:0 0 8px">${c}</p>
+    <p style="margin:0"><b>ลักษณะเด่น:</b> ${tr}</p>
+  </div>
+  <p class="mbti-hint">ใกล้เคียงบุคลิกแบบ ${d[0]}</p>`;
+};
+
+const $=x=>document.getElementById(x);
+const byId=t=>D.find(d=>d[0]==t);
+const showToast=msg=>{
+  const t=$('toast');t.textContent=msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2200);
+};
+
+// Modal
+const openModal=d=>{
+  $('modalBody').innerHTML=info(d);
+  $('modal').hidden=false;
+  document.body.style.overflow='hidden';
+};
+const closeModal=()=>{
+  $('modal').hidden=true;
+  document.body.style.overflow='';
+};
+$('modalClose').onclick=closeModal;
+$('modal').onclick=e=>{if(e.target===$('modal'))closeModal()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('modal').hidden)closeModal()});
+
+// Hero Collage พร้อมวงยันต์หมุน
+const heroPicks=[
+  ['t-main','ESTJ'],
+  ['t-tl','INTJ'],
+  ['t-tr','INFP'],
+  ['t-bl','ENFJ'],
+  ['t-br','ESFP']
+];
+$('heroStage').innerHTML='<div class="sacred-ring"></div>'+heroPicks.map(([cls,code])=>{
+  const d=byId(code);
+  return `<div class="hero-tile ${cls}" data-code="${code}">${art(d,true)}<span>${d[1]}</span></div>`;
+}).join('');
+$('heroStage').querySelectorAll('.hero-tile').forEach(el=>el.onclick=()=>openModal(byId(el.dataset.code)));
+
+// Parade
+$('parade').innerHTML=D.map(d=>`<div class="parade-item" data-code="${d[0]}">${art(d,true)}${d[1]}</div>`).join('');
+$('parade').querySelectorAll('.parade-item').forEach(el=>el.onclick=()=>openModal(byId(el.dataset.code)));
+
+// Grid + Filter
+const renderGrid=(filter='all')=>{
+  const list=filter==='all'?D:D.filter(d=>d[4]===filter);
+  $('all').innerHTML=list.map((d,idx)=>{
+    const deco = idx%2===0 ? '<div class="pin"></div>' : '<div class="washi washi-mid" style="width:60px;height:15px;top:-8px"></div>';
+    return `<div class="c" data-code="${d[0]}">${deco}${art(d)}<h3>${d[1]}</h3><p class="c-tag">${K[d[0]][0].split(' (')[0]}</p><p class="c-desc">${d[2]}</p></div>`;
+  }).join('');
+  $('all').querySelectorAll('.c').forEach(el=>el.onclick=()=>openModal(byId(el.dataset.code)));
+};
+renderGrid();
+$('filters').querySelectorAll('.filter-btn').forEach(btn=>btn.onclick=()=>{
+  $('filters').querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  renderGrid(btn.dataset.f);
+});
+
+const startQuiz=()=>{i=0;ans=[];$('home').hidden=true;$('quiz').hidden=false;show();scrollTo(0,0)};
+document.querySelectorAll('.go-trigger').forEach(btn=>btn.onclick=startQuiz);
+$('brandHome').onclick=e=>{e.preventDefault();$('quiz').hidden=true;$('home').hidden=false;scrollTo(0,0)};
+
+const Q=[
+{axis:0,q:"จู่ ๆ คุณกับแก๊งเพื่อนก็ตื่นขึ้นกลางป่าหิมพานต์! วินาทีแรกที่ตั้งสติได้ คุณจะทำอะไรก่อน?",c:[["ตะโกนเรียกเช็กชื่อทุกคน ชวนคุยสร้างบรรยากาศไม่ให้แก๊งสติแตก",1],["เงียบ ๆ นั่งตั้งสติคนเดียวก่อน สังเกตรอบตัวว่ามันเกิดอะไรขึ้น",-1],["เดินเข้าไปปลุกและดึงเพื่อนทุกคนมารวมตัวคุยกันให้ครึกครื้น",1],["ถอยไปยืนข้าง ๆ เพื่อนสนิทสุดแค่คนเดียว แล้วค่อย ๆ กระซิบปรึกษากัน",-1]]},
+{axis:1,q:"พวกคุณเดินมาเจอต้นมักกะลีผลกับสระอโนดาตที่ใสสะอาด สิ่งแรกที่คุณสังเกตเห็นคือ?",c:[["น้ำใสจนเห็นปลาสีทอง กลิ่นดอกไม้หอม และดินตรงริมสระว่าปลอดภัยไหม",1],["ความหมายลึกลับที่ซ่อนอยู่ เช่น ทำไมสระนี้ถึงเปิดทางให้พวกเราเข้ามา",-1],["รอยเท้าสัตว์ริมน้ำ กับทิศทางของลำธารที่น่าจะไหลไปสู่ทางออก",1],["จินตนาการเลยว่าถ้าต้องอยู่ที่นี่สักเดือน เราจะสร้างโลกใหม่กันยังไงดี",-1]]},
+{axis:2,q:"เพื่อนในแก๊งสองคนเริ่มทะเลาะกันเพราะคนหนึ่งอยากเดินขึ้นเขา อีกคนอยากเลาะริมน้ำ คุณจะจัดการยังไง?",c:[["กางข้อเท็จจริงเปรียบเทียบความเสี่ยงของสองทาง แล้วเลือกทางที่รอดชัวร์ที่สุด",1],["รีบเข้าไปจับมือทั้งคู่ พยายามปลอบให้ใจเย็นและไม่ให้ใครน้อยใจ",-1],["พูดตรง ๆ ชัด ๆ ว่าทะเลาะกันไปก็เสียเวลา รีบโหวตจบ ๆ กันเถอะ",1],["หาทางประนีประนอมให้ทั้งสองฝ่ายรู้สึกว่าความคิดของตัวเองมีคุณค่า",-1]]},
+{axis:3,q:"แก๊งตกลงกันว่าจะออกเดินทางหาประตูมิติกลับบ้าน คุณจะรับหน้าที่อะไรในทีม?",c:[["คนวางแผน แบ่งเวรเฝ้ายาม และจดเช็กเสบียงให้เป๊ะทุกอย่าง",1],["สายลุยหน้างาน ไม่ต้องวางแผนเยอะ เจออะไรข้างหน้าค่อยด้นสดเอา",-1],["คนคอยเตือนเวลาและเร่งเพื่อนให้เดินตามเส้นทางที่ตกลงไว้",1],["คนชวนแวะดูนู่นดูนี่ระหว่างทาง เผื่อเจอไอเทมลับเจ๋ง ๆ",-1]]},
+{axis:0,q:"เดินมาจนเจอหมู่บ้านกินนร-กินรีที่กำลังจัดงานเลี้ยงรอบกองไฟ พวกคุณถูกเชิญเข้าร่วม คุณจะ...",c:[["เข้าไปเต้น ร้องเพลง และตีสนิทกับชาวกินรีเหมือนรู้จักกันมาสิบปี",1],["หามุมสงบ ๆ ริมกองไฟ นั่งดูเงียบ ๆ และพักชาร์จพลัง",-1],["กลายเป็นตัวชงของงาน ชวนทั้งแก๊งเพื่อนกับชาวป่ามาเล่นเกมด้วยกัน",1],["ทักทายพอเป็นพิธี กินอิ่มเมื่อไหร่ก็แอบหลบมานั่งพักคนเดียว",-1]]},
+{axis:1,q:"ผู้เฒ่ากิเลนมอบคัมภีร์ปริศนาให้เพื่อบอกใบ้ทางกลับบ้าน คุณจะช่วยเพื่อนไขปริศนาแบบไหน?",c:[["อ่านตัวอักษรและดูสัญลักษณ์ทีละบรรทัดอย่างละเอียดตามตัวบท",1],["ตีความนัยยะแฝงและเชื่อมโยงคำใบ้กับตำนานที่เคยรู้มาทั้งหมด",-1],["ทดลองทำตามขั้นตอนที่คัมภีร์เขียนไว้ตรง ๆ ทีละขั้น",1],["มองภาพรวมของเรื่องราวแล้วเดาคำตอบนอกกรอบที่คาดไม่ถึง",-1]]},
+{axis:2,q:"เสบียงเริ่มหมด เพื่อนคนหนึ่งแอบห่วงสัตว์หิมพานต์ตัวน้อยที่บาดเจ็บเลยจะแบ่งอาหารให้ คุณคิดยังไง?",c:[["เตือนอย่างมีเหตุผลว่าเสบียงเราก็ไม่พอ ต้องคำนึงถึงความอยู่รอดของทีมก่อน",1],["เห็นด้วยและช่วยแบ่งให้ด้วย เพราะสงสารมันจริง ๆ ทนดูไม่ได้",-1],["ชั่งน้ำหนักความคุ้มค่าว่าถ้าช่วยมันแล้วมันจะนำทางพวกเรากลับได้ไหม",1],["พยายามหาผลไม้ป่าเพิ่ม เพื่อจะได้ช่วยทั้งมันและรักษาน้ำใจเพื่อน",-1]]},
+{axis:3,q:"ฟ้าเริ่มมืดแล้ว แก๊งต้องรีบสร้างที่พักพิงชั่วคราวก่อนพญาครุฑจะบินผ่านมา คุณจะ...",c:[["รีบจัดลำดับงานชัดเจน ใครหากิ่งไม้ ใครจุดไฟ ทำให้เสร็จก่อนค่ำ",1],["หยิบนู่นจับนี่ทำไปเรื่อย ๆ ตามจังหวะ ไม่ซีเรียสถ้าออกมาไม่เป็นทรง",-1],["เช็กความแข็งแรงของที่พักและวางเวรยามให้เรียบร้อยก่อนนอน",1],["พอได้ที่พักพอซุกหัวนอนได้ก็พอ ที่เหลือค่อยปรับเอาถ้าฝนตกจริง ๆ",-1]]},
+{axis:0,q:"คืนนั้นคุณบังเอิญเจอทางลับหลังน้ำตกที่อาจเป็นทางกลับบ้าน สิ่งแรกที่คุณจะทำคือ?",c:[["รีบวิ่งกลับไปปลุกเพื่อนทั้งแก๊งมาดูและถกกันอย่างตื่นเต้นทันที",1],["แอบสำรวจและคิดทบทวนเงียบ ๆ คนเดียวให้แน่ใจก่อนค่อยไปบอก",-1],["ตะโกนเรียกทุกคนมารวมพลแล้วเดินเข้าไปพร้อมกันทั้งกลุ่มเลย",1],["จดรายละเอียดและจุดสังเกตเก็บไว้ในใจก่อน แล้วค่อยเลือกเล่าให้คนสนิทฟัง",-1]]},
+{axis:1,q:"ระหว่างทางกลับคุณต้องเดินผ่านป่าหมอกที่มีภาพลวงตา คุณเชื่ออะไรมากที่สุด?",c:[["สิ่งที่เห็นด้วยตา จับต้องได้ และเสียงฝีเท้าจริงของเพื่อนข้าง ๆ",1],["ลางสังหรณ์และสัญชาตญาณในใจที่คอยบอกว่าทางไหนคือของจริง",-1],["แผนที่และรอยบากบนต้นไม้ที่พวกเราทำไว้ก่อนหน้านี้",1],["ความเชื่อมโยงแปลก ๆ ในหมอก ที่อาจกำลังใบ้ทางออกให้เราอยู่",-1]]},
+{axis:2,q:"ด่านสุดท้าย! พญานาคผู้เฝ้าประตูมิติถามว่า 'เหตุใดข้าจึงควรปล่อยพวกเจ้ากลับโลกมนุษย์?' คุณจะตอบแบบไหน?",c:[["ตอบตามเหตุผลตรงไปตรงมา ว่าพวกเรามาโดยไม่ได้ตั้งใจและไม่ได้ทำลายป่า",1],["เล่าถึงความรักและความผูกพันที่มีต่อครอบครัวและโลกมนุษย์อย่างจริงใจ",-1],["ชี้แจงข้อตกลงอย่างเป็นธรรมว่าถ้าปล่อยกลับ พวกเราจะเก็บความลับของป่าไว้",1],["พูดด้วยความนอบน้อมและอ่อนโยน เพื่อขอความเมตตาจากท่านพญานาค",-1]]},
+{axis:3,q:"วินาทีที่ประตูมิติเปิดออกและใกล้จะปิดลง แต่เพื่อนคนหนึ่งทำของที่ระลึกตกไว้ใกล้ประตู คุณจะ...",c:[["คว้ามือเพื่อนรีบพุ่งเข้าประตูตามแผนทันที เพื่อไม่ให้ทุกคนติดอยู่ที่นี่",1],["รีบหันไปช่วยเพื่อนคว้าของแบบกะทันหัน เชื่อว่าจะกระโดดกลับทันแน่นอน",-1],["ตะโกนสั่งให้ทุกคนทิ้งของไว้ก่อน ความปลอดภัยตามกำหนดเวลาสำคัญสุด",1],["ยืดหยุ่นตามจังหวะตรงหน้า ถ้ายื่นมือหยิบให้เพื่อนทันก็คว้ามาด้วยเลย",-1]]}
+];
+
+let i=0,ans=[];const q=$('quiz');
+
+function show(){
+  if(i<Q.length){
+    const pct=Math.round((i/Q.length)*100);
+    q.innerHTML=`<div class="washi washi-tl red"></div><div class="washi washi-tr"></div>
+      <div class="chapter-tag">❖ เหตุการณ์ที่ <b>${i+1}</b> / ${Q.length} ❖</div>
+      <div class="progress"><b style="width:${pct}%"></b></div>
+      <h2>${Q[i].q}</h2>
+      <div class="choices">
+        ${Q[i].c.map(([txt],k)=>`<button class="choice-btn ${ans[i]===k?'on':''}">${txt}</button>`).join('')}
+      </div>
+      ${i?'<button id="back">← ย้อนกลับข้อก่อน</button>':''}`;
+    q.querySelectorAll('.choice-btn').forEach((btn,k)=>btn.onclick=()=>{
+      q.querySelectorAll('.choice-btn').forEach(b=>b.classList.remove('on'));
+      btn.classList.add('on');
+      ans[i]=k;
+      setTimeout(()=>{i++;show();scrollTo(0,0)},200);
+    });
+    if(i)q.querySelector('#back').onclick=()=>{i--;show();scrollTo(0,0)};
+  } else {
+    const scores=[0,0,0,0], counts=[0,0,0,0];
+    Q.forEach((item,idx)=>{
+      if(item.c[ans[idx]][1]>0) scores[item.axis]++;
+      counts[item.axis]++;
+    });
+
+    const meta=[
+      ["เปิดรับสังคม","E","สำรวจภายใน","I"],
+      ["รูปธรรม","S","จินตนาการ","N"],
+      ["เหตุผล","T","ความรู้สึก","F"],
+      ["แบบแผน","J","ยืดหยุ่น","P"]
+    ];
+
+    const axes=meta.map(([lName,lCode,rName,rCode],x)=>{
+      const lVal=scores[x], rVal=counts[x]-lVal;
+      const lp=Math.round((lVal/counts[x])*100);
+      const rp=100-lp;
+      const winLeft=lVal>rVal;
+      return {lName,lCode,lVal,lp,rName,rCode,rVal,rp,win:winLeft?lCode:rCode,lose:winLeft?rCode:lCode,diff:Math.abs(lVal-rVal)};
+    });
+
+    const mainType=axes.map(a=>a.win).join('');
+    const find=t=>D.find(d=>d[0]==t);
+    const res=find(mainType);
+    const closeIdx=axes.reduce((best,a,idx)=>a.diff<axes[best].diff?idx:best,0);
+    const alt=find(axes.map((a,idx)=>idx===closeIdx?a.lose:a.win).join(''));
+
+    const bars=axes.map(a=>{
+      const lWin=a.lVal>a.rVal, rWin=a.rVal>a.lVal;
+      return `<div class="axis-card">
+        <div class="axis-row">
+          <span class="${lWin?'win':''}">${a.lName} ${a.lp}%</span>
+          <span class="${rWin?'win':''}">${a.rp}% ${a.rName}</span>
+        </div>
+        <div class="axis-track">
+          <div class="axis-fill-l" style="width:${a.lp}%"></div>
+          <div class="axis-fill-r" style="width:${a.rp}%"></div>
+        </div>
+        <div class="axis-note">โน้มเอียงไปทาง${lWin?a.lName:a.rName}</div>
+      </div>`;
+    }).join('');
+
+    q.innerHTML=`<div class="washi washi-tl red"></div><div class="washi washi-tr"></div>
+      <div class="chapter-tag">❖ <b>บทสรุป</b> แห่งบันทึกหิมพานต์ ❖</div>${info(res)}
+      <div style="margin:24px 0">${bars}</div>
+      <p style="color:var(--muted);font-size:.9rem">ตนที่ใกล้เคียงรองลงมา: <b style="color:var(--red);font-weight:600">${alt[1]}</b></p>
+      <div class="result-actions">
+        <button class="btn-share" id="shareBtn">คัดลอกผลลัพธ์</button>
+        <button id="homeBtn">กลับสู่หน้าแรก</button>
+      </div>`;
+    q.querySelector('#shareBtn').onclick=()=>{
+      const txt=`คุณคือสัตว์หิมพานต์ตัวไหนในป่านี้ | ฉันคือ "${res[1]}"\n${res[2]}\n(ตนรองที่ใกล้เคียง: ${alt[1]})`;
+      navigator.clipboard?.writeText(txt).then(()=>showToast('คัดลอกผลลัพธ์เรียบร้อยแล้ว')).catch(()=>showToast('ไม่สามารถคัดลอกอัตโนมัติได้'));
+    };
+    q.querySelector('#homeBtn').onclick=()=>{q.hidden=true;$('home').hidden=false;scrollTo(0,0)};
+  }
+}
+</script></body></html>
