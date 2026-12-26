@@ -29,14 +29,14 @@ html{scroll-behavior:smooth}
 body{
   margin:0;
   background-color:var(--bg);
-  /* Texture กระดาษยับจริง + ลายกระจัง/พุ่มข้าวบิณฑ์เส้นบางโปร่ง (opacity 0.13) */
+  /* ลายดอกพุดตาน / เครือเถาเส้นบางอ่อนช้อย (opacity 0.12) */
   background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%239e7127' stroke-width='0.9' opacity='0.13'%3E%3Cpath d='M48 6 C54 22 66 36 86 48 C66 60 54 74 48 90 C42 74 30 60 10 48 C30 36 42 22 48 6 Z'/%3E%3Cpath d='M48 22 C52 32 58 40 70 48 C58 56 52 64 48 74 C44 64 38 56 26 48 C38 40 44 32 48 22 Z'/%3E%3Cpath d='M48 0 L48 6 M48 90 L48 96 M0 48 L10 48 M86 48 L96 48'/%3E%3Ccircle cx='48' cy='48' r='2.5' fill='%239e7127'/%3E%3Ccircle cx='0' cy='0' r='3'/%3E%3Ccircle cx='96' cy='0' r='3'/%3E%3Ccircle cx='0' cy='96' r='3'/%3E%3Ccircle cx='96' cy='96' r='3'/%3E%3C/g%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%239e7127' stroke-width='0.9' opacity='0.12'%3E%3Cpath d='M60 15 C45 15 35 28 35 42 C35 55 48 60 60 60 C72 60 85 55 85 42 C85 28 75 15 60 15 Z'/%3E%3Cpath d='M60 105 C45 105 35 92 35 78 C35 65 48 60 60 60 C72 60 85 65 85 78 C85 92 75 105 60 105 Z'/%3E%3Cpath d='M15 60 C15 45 28 35 42 35 C55 35 60 48 60 60 C60 72 55 85 42 85 C28 85 15 75 15 60 Z'/%3E%3Cpath d='M105 60 C105 45 92 35 78 35 C65 35 60 48 60 60 C60 72 65 85 78 85 C92 85 105 75 105 60 Z'/%3E%3Ccircle cx='60' cy='60' r='8'/%3E%3Ccircle cx='60' cy='60' r='3' fill='%239e7127'/%3E%3Cpath d='M0 0 C20 5 30 15 35 35 M120 0 C100 5 90 15 85 35 M0 120 C20 115 30 105 35 85 M120 120 C100 115 90 105 85 85'/%3E%3C/g%3E%3C/svg%3E"),
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='crumple'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.032' numOctaves='5' result='noise'/%3E%3CfeDiffuseLighting in='noise' lighting-color='%23f8efe0' surfaceScale='2.2'%3E%3CfeDistantLight azimuth='45' elevation='62'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23crumple)' opacity='0.48'/%3E%3C/svg%3E"),
     radial-gradient(circle at 15% 20%, rgba(168,123,50,.15) 0%, transparent 34%),
     radial-gradient(circle at 85% 75%, rgba(140,36,28,.09) 0%, transparent 36%),
     linear-gradient(90deg, rgba(95,62,32,.11) 0%, transparent 6%, transparent 94%, rgba(95,62,32,.11) 100%);
-  background-size:96px 96px, 400px 400px, 100% 100%, 100% 100%, 100% 100%;
+  background-size:120px 120px, 400px 400px, 100% 100%, 100% 100%, 100% 100%;
   color:var(--ink);
   font:400 16px/1.8 'IBM Plex Sans Thai',sans-serif;
   overflow-x:hidden;
@@ -44,13 +44,11 @@ body{
   position:relative;
 }
 
-/* ขอบกระดาษเก่าเข้มมีมิติ */
 body::before{
   content:"";position:fixed;inset:0;pointer-events:none;z-index:40;
   box-shadow:inset 0 0 80px rgba(92,58,28,.28);
 }
 
-/* ละอองทอง/ฝุ่นแดดลอยเบา ๆ */
 .dust{
   position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;
 }
@@ -66,7 +64,6 @@ body::before{
   100%{transform:translateY(-105vh) translateX(24px);opacity:0}
 }
 
-/* รอยคราบแก้วกาแฟ */
 .coffee-stain{
   position:fixed;pointer-events:none;z-index:0;border-radius:50%;
   border:6px solid rgba(145,100,55,.09);
@@ -77,7 +74,6 @@ body::before{
 
 a{color:inherit;text-decoration:none}
 
-/* Top Nav พร้อมขอบลายไทยสีทอง */
 .topbar{
   position:sticky;top:0;z-index:30;
   background:rgba(250,243,228,.94);
@@ -142,7 +138,6 @@ button{
 }
 button:hover{border-color:var(--red);color:var(--red);background:#fff}
 
-/* แผ่นกระดาษ Scrapbook มีมิติ 3D ซ้อนชั้น */
 .scrap-sheet{
   position:relative;
   background:
@@ -158,7 +153,6 @@ button:hover{border-color:var(--red);color:var(--red);background:#fff}
     0 13px 0 -5px rgba(115,82,48,.22),
     0 22px 38px rgba(72,46,22,.22);
 }
-/* รอยเย็บด้ายสีทองด้านในกรอบ */
 .stitched::after{
   content:"";position:absolute;inset:12px;
   border:1.5px dashed rgba(158,113,39,.42);
@@ -166,10 +160,10 @@ button:hover{border-color:var(--red);color:var(--red);background:#fff}
   pointer-events:none;
 }
 
-/* ลายกนกมุมกรอบทรงอ่อนช้อย + ลด opacity ลงให้สบายตา */
+/* ลายมุมกรอบทรงกลีบบัว/เครือเถาโค้งบาง + opacity 0.58 */
 .kanok{
-  position:absolute;width:44px;height:44px;pointer-events:none;z-index:4;opacity:.62;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath fill='none' stroke='%239e7127' stroke-width='1.5' stroke-linecap='round' d='M4 44 L4 18 C4 9 9 4 18 4 L44 4'/%3E%3Cpath fill='none' stroke='%239e7127' stroke-width='0.9' stroke-dasharray='2 2' d='M9 38 L9 20 C9 13 13 9 20 9 L38 9'/%3E%3Cpath fill='%239e7127' fill-opacity='0.28' stroke='%239e7127' stroke-width='1' d='M4 4 C14 4 18 10 18 18 C10 18 4 14 4 4 Z'/%3E%3Ccircle cx='18' cy='18' r='1.8' fill='%238c241c'/%3E%3C/svg%3E");
+  position:absolute;width:46px;height:46px;pointer-events:none;z-index:4;opacity:.58;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath fill='none' stroke='%239e7127' stroke-width='1.4' stroke-linecap='round' d='M3 45 L3 14 C3 7 7 3 14 3 L45 3'/%3E%3Cpath fill='none' stroke='%239e7127' stroke-width='1' stroke-linecap='round' d='M3 26 C12 26 20 20 26 3 M26 3 C20 12 12 14 3 14'/%3E%3Ccircle cx='11' cy='11' r='2' fill='%238c241c' fill-opacity='0.65'/%3E%3C/svg%3E");
   background-size:contain;background-repeat:no-repeat;
 }
 .k-tl{top:6px;left:6px}
@@ -177,7 +171,6 @@ button:hover{border-color:var(--red);color:var(--red);background:#fff}
 .k-bl{bottom:6px;left:6px;transform:scaleY(-1)}
 .k-br{bottom:6px;right:6px;transform:scale(-1,-1)}
 
-/* เทปกาววาชิ */
 .washi{
   position:absolute;height:20px;width:74px;
   background:repeating-linear-gradient(45deg, rgba(226,198,150,.88), rgba(226,198,150,.88) 6px, rgba(210,176,120,.88) 6px, rgba(210,176,120,.88) 12px);
@@ -193,7 +186,6 @@ button:hover{border-color:var(--red);color:var(--red);background:#fff}
 .washi-tr{top:-10px;right:22px;transform:rotate(6deg)}
 .washi-mid{top:-11px;left:50%;transform:translateX(-50%) rotate(-2deg);width:90px}
 
-/* เข็มหมุดสีแดง */
 .pin{
   position:absolute;top:-9px;left:50%;transform:translateX(-50%);
   width:18px;height:18px;border-radius:50%;
@@ -203,7 +195,6 @@ button:hover{border-color:var(--red);color:var(--red);background:#fff}
   z-index:8;pointer-events:none;
 }
 
-/* ตราปั๊ม */
 .stamp{
   display:inline-block;
   border:2px dashed rgba(140,36,28,.62);
@@ -214,7 +205,6 @@ button:hover{border-color:var(--red);color:var(--red);background:#fff}
   box-shadow:0 2px 6px rgba(140,36,28,.08);
 }
 
-/* เส้นคั่นลายไทย */
 .torn-divider{
   display:flex;align-items:center;justify-content:center;gap:16px;
   margin:48px 0 36px;color:var(--red);font-family:'Noto Serif Thai',serif;
@@ -228,7 +218,6 @@ button:hover{border-color:var(--red);color:var(--red);background:#fff}
   background:linear-gradient(90deg, rgba(140,36,28,.45), rgba(158,113,39,.65), transparent);
 }
 
-/* Split Hero */
 .hero{
   display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center;
   min-height:68vh;padding:24px 0 44px;
@@ -268,7 +257,6 @@ button:hover{border-color:var(--red);color:var(--red);background:#fff}
 }
 .hero-stats b{display:block;color:var(--ink);font-size:1.18rem;font-family:'Noto Serif Thai',serif;font-weight:700}
 
-/* Collage Board — หน้าคัมภีร์ซ้อนแผนที่โบราณ + วงยันต์ 2 ชั้น */
 .hero-stage{
   position:relative;
   min-height:460px;
@@ -372,7 +360,6 @@ button:hover{border-color:var(--red);color:var(--red);background:#fff}
   .sacred-ring{width:290px;height:290px}
 }
 
-/* Image Frame */
 .art-frame{
   position:relative;width:100%;aspect-ratio:1/1;
   background:#2b1e14;border-radius:var(--r-sm);
@@ -392,7 +379,6 @@ button:hover{border-color:var(--red);color:var(--red);background:#fff}
   font-size:.72rem;color:#d6c09d;
 }
 
-/* About Band */
 .about-band{
   max-width:780px;
   padding:48px 46px;
@@ -404,7 +390,6 @@ button:hover{border-color:var(--red);color:var(--red);background:#fff}
 .about-band p:last-child{margin-bottom:0}
 @media(max-width:640px){.about-band{padding:38px 24px}}
 
-/* Parade Strip */
 .parade-wrap{margin:24px 0 40px}
 .parade{
   display:flex;gap:14px;overflow-x:auto;padding:14px 4px 18px;
@@ -422,7 +407,6 @@ button:hover{border-color:var(--red);color:var(--red);background:#fff}
 .parade-item:hover{transform:translateY(-6px) rotate(0deg);color:var(--red);border-color:var(--red)}
 .parade-item .art-frame{margin-bottom:6px;border-radius:6px}
 
-/* Filter Bar */
 .section-head{
   display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:16px;
   margin:10px 0 28px;
@@ -439,7 +423,6 @@ button:hover{border-color:var(--red);color:var(--red);background:#fff}
   border-color:var(--red);color:#fffaf0;background:var(--red);
 }
 
-/* Cards Grid */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:28px;align-items:stretch}
 .c{
   position:relative;cursor:pointer;display:flex;flex-direction:column;
@@ -465,7 +448,6 @@ button:hover{border-color:var(--red);color:var(--red);background:#fff}
 .c .c-tag{text-align:center;font-size:.76rem;color:var(--gold);margin:0 0 8px;font-weight:600}
 .c .c-desc{font-size:.86rem;text-align:center;color:var(--muted);margin:0;line-height:1.65}
 
-/* Quiz View */
 #quiz{
   max-width:650px;margin:28px auto;padding:54px 36px 42px;text-align:center;
   animation:fadeUp .35s ease;
@@ -477,7 +459,6 @@ button:hover{border-color:var(--red);color:var(--red);background:#fff}
 #quiz .art-frame{max-width:290px;margin:18px auto;border:3px solid #fffdf8;border-radius:10px;box-shadow:0 10px 24px rgba(72,46,22,.22)}
 #quiz h2{font-size:1.32rem;line-height:1.6;margin:16px 0 8px;color:#2b1d12}
 
-/* ป้ายหัวข้อข้อคำถามแบบสมุดบันทึกโบราณ */
 .chapter-tag{
   display:inline-flex;align-items:center;gap:12px;
   color:var(--gold);font-family:'Noto Serif Thai',serif;
@@ -508,7 +489,6 @@ button:hover{border-color:var(--red);color:var(--red);background:#fff}
 .choice-btn.on{border-color:var(--red);background:var(--red);color:#fffaf0;transform:scale(.99);box-shadow:none}
 .choice-btn.on::before{color:#f5d592}
 
-/* Axis Bars */
 .axis-card{max-width:460px;margin:12px auto;padding:12px 16px;border-radius:var(--r-sm);background:#fffdf8;border:1px dashed var(--line);box-shadow:0 3px 8px rgba(72,46,22,.05)}
 .axis-row{display:flex;justify-content:space-between;align-items:center;font-size:.86rem;margin-bottom:8px;gap:8px}
 .axis-row span{color:var(--muted)}
@@ -518,7 +498,6 @@ button:hover{border-color:var(--red);color:var(--red);background:#fff}
 .axis-fill-r{background:var(--gold);height:100%;transition:width .6s ease}
 .axis-note{font-size:.76rem;color:var(--muted);text-align:center;margin-top:6px}
 
-/* กล่องคู่เข้ากันได้ / ต่างขั้ว */
 .match-grid{
   display:grid;grid-template-columns:1fr 1fr;gap:14px;
   max-width:460px;margin:20px auto 6px;
@@ -551,7 +530,6 @@ button:hover{border-color:var(--red);color:var(--red);background:#fff}
 .result-detail p{text-align:left;font-size:.9rem;color:var(--muted);margin:10px 0}
 .result-detail p b{color:var(--ink);font-weight:600}
 
-/* Modal */
 .modal-bg{
   position:fixed;inset:0;z-index:50;background:rgba(58,38,20,.52);
   backdrop-filter:blur(5px);display:flex;align-items:center;justify-content:center;
@@ -570,7 +548,6 @@ button:hover{border-color:var(--red);color:var(--red);background:#fff}
 .modal-card .art-frame{max-width:260px;margin:0 auto 14px;border-radius:10px;border:3px solid #fff;box-shadow:0 10px 22px rgba(72,46,22,.2)}
 .modal-card h3{text-align:center;color:var(--red);font-size:1.4rem;margin:4px 0 12px}
 
-/* Toast */
 .toast{
   position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(20px);
   background:var(--ink);color:#fffaf0;border:1px solid var(--gold-bright);
@@ -583,10 +560,7 @@ footer{text-align:center;margin-top:72px;color:var(--muted);border-top:2px dashe
 [hidden]{display:none!important}
 </style></head><body>
 
-<!-- ละอองทองลอยเบา ๆ -->
 <div class="dust" id="dust"></div>
-
-<!-- รอยคราบกาแฟประดับมุมจอ -->
 <div class="coffee-stain stain-1"></div>
 <div class="coffee-stain stain-2"></div>
 
@@ -668,7 +642,6 @@ footer{text-align:center;margin-top:72px;color:var(--muted);border-top:2px dashe
 <div class="scrap-sheet stitched" id="quiz" hidden></div>
 </main>
 
-<!-- Modal -->
 <div class="modal-bg" id="modal" hidden>
   <div class="modal-card scrap-sheet">
     <div class="washi washi-mid red"></div>
@@ -683,7 +656,7 @@ footer{text-align:center;margin-top:72px;color:var(--muted);border-top:2px dashe
 <script>
 const $=x=>document.getElementById(x);
 
-// === ระบบเสียงพลิกหน้ากระดาษ (ชัดเจนขึ้น) ===
+// === ระบบเสียงพลิกหน้ากระดาษ ===
 let soundOn = true;
 let audioCtx = null;
 const playPageFlip = () => {
@@ -720,7 +693,6 @@ const playPageFlip = () => {
   } catch (e) {}
 };
 
-// เสียงกระดิ่ง/ระฆังไทยเบา ๆ ตอนเปิดหน้าผลลัพธ์
 const playBell = () => {
   if (!soundOn) return;
   try {
@@ -739,73 +711,78 @@ const playBell = () => {
   } catch (e) {}
 };
 
-// === ระบบเพลงพื้นหลังสไตล์ไทยผ่อนคลาย (Pentatonic Ambient) ===
+// === ระบบเพลงพื้นหลังบรรเลงซอฟต์ ๆ มีทำนองจริง ===
 let bgmOn = true;
 let bgmStarted = false;
 let bgmTimer = null;
-const THAI_NOTES = [293.66, 329.63, 369.99, 440.00, 493.88, 587.33, 659.25];
+let noteIdx = 0;
 
-const playSoftNote = () => {
-  if (!bgmOn) return;
+const N = {
+  D3:146.83, G3:196.00, A3:220.00, B3:246.94,
+  D4:293.66, E4:329.63, F4:369.99, G4:392.00, A4:440.00, B4:493.88,
+  D5:587.33, E5:659.25, F5:739.99, A5:880.00, _:0
+};
+
+const MELODY = [
+  ['F4', 'D3', 1.2], ['A4', '_', 0.6], ['D5', '_', 1.2], ['B4', 'G3', 0.9], ['A4', '_', 0.9],
+  ['G4', 'G3', 1.2], ['F4', '_', 0.6], ['E4', 'A3', 1.2], ['F4', '_', 0.9], ['D4', 'D3', 1.5],
+  ['E4', 'A3', 0.9], ['F4', '_', 0.9], ['A4', 'D3', 1.2], ['B4', '_', 0.6], ['D5', 'G3', 1.5],
+  ['E5', 'A3', 0.9], ['D5', '_', 0.9], ['B4', 'G3', 0.9], ['A4', 'D3', 1.8], ['_', '_', 0.6],
+  ['F5', 'D3', 1.2], ['E5', '_', 0.6], ['D5', 'B3', 1.2], ['B4', '_', 0.6], ['A4', 'G3', 1.5],
+  ['G4', 'G3', 0.9], ['A4', '_', 0.9], ['B4', 'A3', 0.9], ['A4', '_', 0.9], ['F4', 'D3', 1.5],
+  ['E4', 'A3', 0.9], ['G4', '_', 0.9], ['F4', 'D3', 1.2], ['E4', '_', 0.6], ['D4', 'D3', 2.4]
+];
+
+const playTone = (freq, dur, vol = 0.05, isBass = false) => {
+  if (!freq || !bgmOn) return;
   try {
     if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
     if (audioCtx.state === 'suspended') audioCtx.resume();
-
     const now = audioCtx.currentTime;
-    const freq = THAI_NOTES[Math.floor(Math.random() * THAI_NOTES.length)];
 
     const osc = audioCtx.createOscillator();
-    const osc2 = audioCtx.createOscillator();
     const gain = audioCtx.createGain();
     const filter = audioCtx.createBiquadFilter();
 
-    osc.type = 'sine';
+    osc.type = isBass ? 'triangle' : 'sine';
     osc.frequency.setValueAtTime(freq, now);
-    osc2.type = 'triangle';
-    osc2.frequency.setValueAtTime(freq * 2, now);
 
     filter.type = 'lowpass';
-    filter.frequency.setValueAtTime(1200, now);
+    filter.frequency.setValueAtTime(isBass ? 420 : 1350, now);
 
     gain.gain.setValueAtTime(0.0001, now);
-    gain.gain.linearRampToValueAtTime(0.045, now + 0.08);
-    gain.gain.exponentialRampToValueAtTime(0.0001, now + 3.2);
-
-    const gain2 = audioCtx.createGain();
-    gain2.gain.setValueAtTime(0.008, now);
-    gain2.gain.exponentialRampToValueAtTime(0.0001, now + 1.5);
+    gain.gain.linearRampToValueAtTime(vol, now + (isBass ? 0.15 : 0.06));
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + dur * 1.45);
 
     osc.connect(filter);
-    osc2.connect(gain2);
-    gain2.connect(filter);
     filter.connect(gain);
     gain.connect(audioCtx.destination);
-
     osc.start(now);
-    osc2.start(now);
-    osc.stop(now + 3.3);
-    osc2.stop(now + 1.6);
+    osc.stop(now + dur * 1.55);
   } catch (e) {}
+};
+
+const playStep = () => {
+  if (!bgmOn) {
+    bgmTimer = setTimeout(playStep, 500);
+    return;
+  }
+  const [mel, bass, beats] = MELODY[noteIdx];
+  const ms = beats * 560;
+  if (mel !== '_') playTone(N[mel], (ms / 1000) * 1.2, 0.055, false);
+  if (bass !== '_') playTone(N[bass], (ms / 1000) * 2.2, 0.032, true);
+
+  noteIdx = (noteIdx + 1) % MELODY.length;
+  bgmTimer = setTimeout(playStep, ms);
 };
 
 const startBGM = () => {
   if (bgmStarted) return;
   bgmStarted = true;
-  if (bgmOn) {
-    $('bgmToggle').classList.add('bgm-on');
-    playSoftNote();
-  }
-  const loop = () => {
-    const nextDelay = 1600 + Math.random() * 1900;
-    bgmTimer = setTimeout(() => {
-      playSoftNote();
-      loop();
-    }, nextDelay);
-  };
-  loop();
+  if (bgmOn) $('bgmToggle').classList.add('bgm-on');
+  playStep();
 };
 
-// ปุ่มเปิด-ปิดเพลงพื้นหลัง
 const bgmBtn = $('bgmToggle');
 bgmBtn.onclick = (e) => {
   e.stopPropagation();
@@ -813,13 +790,9 @@ bgmBtn.onclick = (e) => {
   bgmBtn.textContent = bgmOn ? '♪' : '✕';
   bgmBtn.classList.toggle('muted', !bgmOn);
   bgmBtn.classList.toggle('bgm-on', bgmOn);
-  if (bgmOn) {
-    if (!bgmStarted) startBGM();
-    else playSoftNote();
-  }
+  if (bgmOn && !bgmStarted) startBGM();
 };
 
-// ปุ่มเปิด-ปิดเสียงพลิกกระดาษ
 const sfxBtn = $('sfxToggle');
 sfxBtn.onclick = (e) => {
   e.stopPropagation();
@@ -829,12 +802,10 @@ sfxBtn.onclick = (e) => {
   if (soundOn) playPageFlip();
 };
 
-// เริ่มเล่นเพลงอัตโนมัติเมื่อผู้ใช้แตะหรือคลิกหน้าเว็บครั้งแรก
 document.addEventListener('pointerdown', () => {
   if (!bgmStarted && bgmOn) startBGM();
 }, { once: true });
 
-// สร้างละอองทองลอยเบา ๆ
 const dustEl=$('dust');
 for(let j=0;j<16;j++){
   const sp=document.createElement('i');
@@ -910,7 +881,6 @@ ISFP:['ครึ่งนางครึ่งสิงห์ (ท่อนบ�
 ESTP:['ตระกูลสิงห์ผสมม้า (หัวม้า ร่างราชสีห์)','ความเร็ว พลังการลุย และการก้าวไปข้างหน้า','ดุรงคไกรสรมาจาก "ดุรงค์" (ม้า) และ "ไกรสร" (สิงห์) ช่างไทยมักวาดให้อยู่ในท่าโจนทะยาน เพื่อสื่อถึงความมีชีวิตชีวา การเดินทาง และจังหวะโอกาสที่รวดเร็ว','ศีรษะและลำคอเป็นม้าศึก ลำตัวและอุ้งเท้าเป็นราชสีห์'],
 ESFP:['ครึ่งคนครึ่งนกยูง (หางนกยูงรำแพน ถือเครื่องดนตรี)','ความรื่นเริง เสน่ห์ทางศิลปะ และเสียงดนตรี','ชื่อมาจาก "มยุระ" (นกยูง) และ "คนธรรพ์" (เทวดาแห่งดนตรี) เสียงดนตรีของมยุระคนธรรพ์ช่วยสร้างความรื่นรมย์ไปทั่วป่าหิมพานต์','มีหางนกยูงแผ่รำแพนงดงาม มักถือขลุ่ยหรือพิณ']};
 
-// คู่เข้าขากันได้ดี (Golden Pair) และ คู่ต่างขั้ว (Opposite)
 const COMPAT = {
   INTJ:['ENFP','ESFJ'], INTP:['ENTJ','ESFJ'],
   ENTJ:['INTP','ISFP'], ENTP:['INFJ','ISFJ'],
@@ -942,100 +912,211 @@ const showToast=msg=>{
   setTimeout(()=>t.classList.remove('show'),2400);
 };
 
-// === ฟังก์ชันสร้างภาพการ์ดผลลัพธ์ขนาด 1080x1920 สำหรับ IG Story ===
-function downloadStoryCard(res, bestMatch, diffMatch){
-  showToast('กำลังวาดการ์ดสตอรี่...');
+// === ฟังก์ชันวาดการ์ดสตอรี่ 1080x1920 แบบอัปเกรดจัดเต็มกิมมิคไทย ===
+function downloadStoryCard(res, bestMatch, diffMatch, axes){
+  showToast('กำลังรังสรรค์การ์ดสตอรี่...');
   const canvas = document.createElement('canvas');
   canvas.width = 1080;
   canvas.height = 1920;
   const ctx = canvas.getContext('2d');
 
-  const grad = ctx.createLinearGradient(0, 0, 1080, 1920);
-  grad.addColorStop(0, '#f9f2e4');
-  grad.addColorStop(0.5, '#f2e3c6');
-  grad.addColorStop(1, '#e6cfa3');
+  // 1. พื้นหลังกระดาษสมุดข่อยไล่สีอบอุ่น
+  const grad = ctx.createRadialGradient(540, 620, 120, 540, 960, 1300);
+  grad.addColorStop(0, '#fffaf0');
+  grad.addColorStop(0.55, '#f2e2c3');
+  grad.addColorStop(1, '#dfc496');
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, 1080, 1920);
 
-  ctx.strokeStyle = 'rgba(140, 36, 28, 0.42)';
+  // 2. ลายดอกพุดตานจาง ๆ เต็มพื้นหลัง
+  ctx.save();
+  ctx.strokeStyle = 'rgba(158, 113, 39, 0.08)';
+  ctx.lineWidth = 1.5;
+  for (let gx = 0; gx <= 1080; gx += 120) {
+    for (let gy = 0; gy <= 1920; gy += 120) {
+      ctx.beginPath();
+      ctx.arc(gx, gy, 34, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(gx - 22, gy); ctx.lineTo(gx + 22, gy);
+      ctx.moveTo(gx, gy - 22); ctx.lineTo(gx, gy + 22);
+      ctx.stroke();
+    }
+  }
+  ctx.restore();
+
+  // 3. กรอบเส้นคู่ + ลายมุมกรอบโค้ง 4 มุม
+  ctx.strokeStyle = 'rgba(140, 36, 28, 0.45)';
   ctx.lineWidth = 4;
-  ctx.strokeRect(48, 48, 984, 1824);
+  ctx.strokeRect(46, 46, 988, 1828);
   ctx.strokeStyle = 'rgba(158, 113, 39, 0.72)';
   ctx.lineWidth = 2;
-  ctx.strokeRect(66, 66, 948, 1788);
+  ctx.strokeRect(64, 64, 952, 1792);
 
+  // วาดมุมลายกนกโค้ง 4 มุม
+  const drawCorner = (x, y, sx, sy) => {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.scale(sx, sy);
+    ctx.strokeStyle = '#9e7127';
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(0, 68); ctx.lineTo(0, 18);
+    ctx.quadraticCurveTo(0, 0, 18, 0);
+    ctx.lineTo(68, 0);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.fillStyle = '#8c241c';
+    ctx.arc(18, 18, 5, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(158,113,39,0.55)';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(0, 42); ctx.quadraticCurveTo(22, 42, 42, 0);
+    ctx.stroke();
+    ctx.restore();
+  };
+  drawCorner(76, 76, 1, 1);
+  drawCorner(1004, 76, -1, 1);
+  drawCorner(76, 1844, 1, -1);
+  drawCorner(1004, 1844, -1, -1);
+
+  // 4. วงยันต์รัศมีด้านหลังกรอบรูป
+  const cx = 540, cy = 540;
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.strokeStyle = 'rgba(140, 36, 28, 0.16)';
+  ctx.lineWidth = 2;
+  ctx.setLineDash([12, 10]);
+  ctx.beginPath();
+  ctx.arc(0, 0, 335, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.strokeStyle = 'rgba(158, 113, 39, 0.25)';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.arc(0, 0, 310, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.restore();
+
+  // 5. หัวเรื่องบนสุด + ตราประทับ "ฉบับสมุดข่อย"
   ctx.fillStyle = '#8c241c';
-  ctx.font = '600 40px "Noto Serif Thai", serif';
+  ctx.font = '700 40px "Noto Serif Thai", serif';
   ctx.textAlign = 'center';
-  ctx.fillText('❖ บันทึกป่าหิมพานต์ ❖', 540, 170);
+  ctx.fillText('❖ บันทึกป่าหิมพานต์ ❖', 540, 148);
 
   ctx.fillStyle = '#674f3b';
-  ctx.font = '400 32px "IBM Plex Sans Thai", sans-serif';
-  ctx.fillText('จิตวิญญาณของคุณต้องกับ...', 540, 235);
+  ctx.font = '400 30px "IBM Plex Sans Thai", sans-serif';
+  ctx.fillText('จิตวิญญาณของคุณต้องกับ...', 540, 202);
 
-  const boxSize = 580;
+  // ตราประทับเอียงมุมขวาบน
+  ctx.save();
+  ctx.translate(840, 192);
+  ctx.rotate(0.14);
+  ctx.strokeStyle = 'rgba(140, 36, 28, 0.6)';
+  ctx.lineWidth = 2.5;
+  ctx.setLineDash([8, 5]);
+  ctx.strokeRect(-92, -26, 184, 52);
+  ctx.setLineDash([]);
+  ctx.fillStyle = 'rgba(140, 36, 28, 0.78)';
+  ctx.font = '600 22px "Noto Serif Thai", serif';
+  ctx.fillText('ฉบับสมุดข่อย', 0, 8);
+  ctx.restore();
+
+  // 6. กรอบรูปสัตว์หิมพานต์มีเงา + ขอบทอง
+  const boxSize = 510;
   const bx = (1080 - boxSize) / 2;
-  const by = 290;
+  const by = 285;
+  ctx.save();
+  ctx.shadowColor = 'rgba(72, 46, 22, 0.28)';
+  ctx.shadowBlur = 28;
+  ctx.shadowOffsetY = 14;
   ctx.fillStyle = '#fffdf7';
   ctx.fillRect(bx - 16, by - 16, boxSize + 32, boxSize + 32);
-  ctx.strokeStyle = 'rgba(115, 82, 48, 0.4)';
+  ctx.restore();
+
+  ctx.strokeStyle = '#9e7127';
   ctx.lineWidth = 3;
   ctx.strokeRect(bx - 16, by - 16, boxSize + 32, boxSize + 32);
 
   const finishDraw = () => {
+    // 7. ชื่อสัตว์หิมพานต์ & สายพันธุ์
     ctx.fillStyle = '#8c241c';
     ctx.font = '700 84px "Noto Serif Thai", serif';
-    ctx.fillText(res[1], 540, 1020);
+    ctx.fillText(res[1], 540, 930);
 
     ctx.fillStyle = '#9e7127';
-    ctx.font = '600 34px "Noto Serif Thai", serif';
-    ctx.fillText(K[res[0]][0].split(' (')[0], 540, 1085);
+    ctx.font = '600 32px "Noto Serif Thai", serif';
+    ctx.fillText('— ' + K[res[0]][0].split(' (')[0] + ' —', 540, 988);
 
-    ctx.strokeStyle = 'rgba(158, 113, 39, 0.5)';
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.moveTo(180, 1135);
-    ctx.lineTo(900, 1135);
-    ctx.stroke();
-
+    // คำอธิบายนิสัย
     ctx.fillStyle = '#2b1c11';
-    ctx.font = '400 34px "IBM Plex Sans Thai", sans-serif';
+    ctx.font = '400 31px "IBM Plex Sans Thai", sans-serif';
     const words = res[2].split(' ');
-    let line = '', y = 1215;
+    let line = '', y = 1060;
     for (let w of words) {
       const test = line + w + ' ';
-      if (ctx.measureText(test).width > 780) {
+      if (ctx.measureText(test).width > 800) {
         ctx.fillText(line.trim(), 540, y);
         line = w + ' ';
-        y += 56;
+        y += 50;
       } else {
         line = test;
       }
     }
     if (line) ctx.fillText(line.trim(), 540, y);
 
-    const cardY = 1480;
-    ctx.fillStyle = 'rgba(255, 253, 247, 0.92)';
-    ctx.fillRect(110, cardY, 410, 150);
-    ctx.fillRect(560, cardY, 410, 150);
-    ctx.strokeStyle = 'rgba(158, 113, 39, 0.5)';
-    ctx.strokeRect(110, cardY, 410, 150);
-    ctx.strokeRect(560, cardY, 410, 150);
+    // 8. กราฟแท่ง 4 แกนแบบมินิมอลบนการ์ด
+    if (axes && axes.length === 4) {
+      let byBar = 1215;
+      ctx.font = '500 24px "IBM Plex Sans Thai", sans-serif';
+      axes.forEach(a => {
+        ctx.textAlign = 'left';
+        ctx.fillStyle = a.lVal > a.rVal ? '#8c241c' : '#674f3b';
+        ctx.fillText(`${a.lName} ${a.lp}%`, 130, byBar - 10);
+
+        ctx.textAlign = 'right';
+        ctx.fillStyle = a.rVal > a.lVal ? '#8c241c' : '#674f3b';
+        ctx.fillText(`${a.rp}% ${a.rName}`, 950, byBar - 10);
+
+        // รางแท่ง
+        ctx.fillStyle = 'rgba(115, 82, 48, 0.14)';
+        ctx.fillRect(130, byBar, 820, 12);
+        const lw = (a.lp / 100) * 820;
+        ctx.fillStyle = '#8c241c';
+        ctx.fillRect(130, byBar, lw, 12);
+        ctx.fillStyle = '#c4933b';
+        ctx.fillRect(130 + lw, byBar, 820 - lw, 12);
+        byBar += 62;
+      });
+      ctx.textAlign = 'center';
+    }
+
+    // 9. กล่องคู่เข้าขากัน / ต่างขั้ว
+    const cardY = 1500;
+    ctx.fillStyle = 'rgba(255, 253, 247, 0.94)';
+    ctx.fillRect(110, cardY, 410, 155);
+    ctx.fillRect(560, cardY, 410, 155);
+    ctx.strokeStyle = 'rgba(158, 113, 39, 0.6)';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(110, cardY, 410, 155);
+    ctx.strokeRect(560, cardY, 410, 155);
 
     ctx.fillStyle = '#674f3b';
-    ctx.font = '400 26px "IBM Plex Sans Thai", sans-serif';
-    ctx.fillText('เข้าขากันได้ดี', 315, cardY + 52);
-    ctx.fillText('ต่างขั้วต้องปรับตัว', 765, cardY + 52);
+    ctx.font = '400 25px "IBM Plex Sans Thai", sans-serif';
+    ctx.fillText('✦ เข้าขากันได้ดี', 315, cardY + 52);
+    ctx.fillText('❖ ต่างขั้วต้องปรับตัว', 765, cardY + 52);
 
     ctx.fillStyle = '#2f6b47';
-    ctx.font = '600 40px "Noto Serif Thai", serif';
-    ctx.fillText(bestMatch[1], 315, cardY + 110);
+    ctx.font = '700 40px "Noto Serif Thai", serif';
+    ctx.fillText(bestMatch[1], 315, cardY + 112);
     ctx.fillStyle = '#8c241c';
-    ctx.fillText(diffMatch[1], 765, cardY + 110);
+    ctx.fillText(diffMatch[1], 765, cardY + 112);
 
+    // 10. ท้ายการ์ด
     ctx.fillStyle = '#674f3b';
-    ctx.font = '400 28px "IBM Plex Sans Thai", sans-serif';
-    ctx.fillText('คุณคือสัตว์หิมพานต์ตัวไหนในป่านี้', 540, 1785);
+    ctx.font = '400 26px "IBM Plex Sans Thai", sans-serif';
+    ctx.fillText('คุณคือสัตว์หิมพานต์ตัวไหนในป่านี้  •  ' + res[0], 540, 1765);
 
     const a = document.createElement('a');
     a.download = `himmapan-${res[0]}.png`;
@@ -1061,7 +1142,6 @@ function downloadStoryCard(res, bestMatch, diffMatch){
   img.src = IMG[res[0]];
 }
 
-// Modal
 const openModal=d=>{
   playPageFlip();
   $('modalBody').innerHTML=info(d);
@@ -1076,7 +1156,6 @@ $('modalClose').onclick=closeModal;
 $('modal').onclick=e=>{if(e.target===$('modal'))closeModal()};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('modal').hidden)closeModal()});
 
-// Hero Collage พร้อมวงยันต์หมุน
 const heroPicks=[
   ['t-main','ESTJ'],
   ['t-tl','INTJ'],
@@ -1090,11 +1169,9 @@ $('heroStage').innerHTML='<div class="sacred-ring"></div>'+heroPicks.map(([cls,c
 }).join('');
 $('heroStage').querySelectorAll('.hero-tile').forEach(el=>el.onclick=()=>openModal(byId(el.dataset.code)));
 
-// Parade
 $('parade').innerHTML=D.map(d=>`<div class="parade-item" data-code="${d[0]}">${art(d,true)}${d[1]}</div>`).join('');
 $('parade').querySelectorAll('.parade-item').forEach(el=>el.onclick=()=>openModal(byId(el.dataset.code)));
 
-// Grid + Filter
 const renderGrid=(filter='all')=>{
   const list=filter==='all'?D:D.filter(d=>d[4]===filter);
   $('all').innerHTML=list.map((d,idx)=>{
@@ -1222,7 +1299,7 @@ function show(){
         <button id="homeBtn">กลับสู่หน้าแรก</button>
       </div>`;
     q.querySelectorAll('.match-card').forEach(el=>el.onclick=()=>openModal(byId(el.dataset.code)));
-    q.querySelector('#saveImgBtn').onclick=()=>downloadStoryCard(res, bestMatch, diffMatch);
+    q.querySelector('#saveImgBtn').onclick=()=>downloadStoryCard(res, bestMatch, diffMatch, axes);
     q.querySelector('#shareBtn').onclick=()=>{
       const txt=`คุณคือสัตว์หิมพานต์ตัวไหนในป่านี้ | ฉันคือ "${res[1]}"\n${res[2]}\nเข้าขากับ: ${bestMatch[1]} | ต่างขั้ว: ${diffMatch[1]}`;
       navigator.clipboard?.writeText(txt).then(()=>showToast('คัดลอกผลลัพธ์เรียบร้อยแล้ว')).catch(()=>showToast('ไม่สามารถคัดลอกอัตโนมัติได้'));
