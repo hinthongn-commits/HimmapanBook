@@ -28,13 +28,14 @@ html{scroll-behavior:smooth}
 body{
   margin:0;
   background-color:var(--bg);
-  /* Texture กระดาษยับจริงด้วย SVG Diffuse Lighting + รอยพับสมุด */
+  /* Texture กระดาษยับจริง + ลายไทย/ลายกนกจาง ๆ บนพื้นหลัง */
   background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='crumple'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.032' numOctaves='5' result='noise'/%3E%3CfeDiffuseLighting in='noise' lighting-color='%23f8efe0' surfaceScale='2.2'%3E%3CfeDistantLight azimuth='45' elevation='62'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23crumple)' opacity='0.55'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23a87b32' stroke-width='1.1' opacity='0.11'%3E%3Cpath d='M60 10 C68 28 84 42 102 50 C84 58 68 72 60 90 C52 72 36 58 18 50 C36 42 52 28 60 10 Z'/%3E%3Cpath d='M60 28 C64 38 72 46 82 50 C72 54 64 62 60 72 C56 62 48 54 38 50 C48 46 56 38 60 28 Z'/%3E%3Ccircle cx='60' cy='50' r='5'/%3E%3Cpath d='M0 0 C12 10 20 22 22 36 M120 0 C108 10 100 22 98 36 M0 120 C12 110 20 98 22 84 M120 120 C108 110 100 98 98 84'/%3E%3C/g%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='crumple'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.032' numOctaves='5' result='noise'/%3E%3CfeDiffuseLighting in='noise' lighting-color='%23f8efe0' surfaceScale='2.2'%3E%3CfeDistantLight azimuth='45' elevation='62'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23crumple)' opacity='0.52'/%3E%3C/svg%3E"),
     radial-gradient(circle at 15% 20%, rgba(168,123,50,.12) 0%, transparent 32%),
     radial-gradient(circle at 85% 75%, rgba(140,40,32,.07) 0%, transparent 34%),
     linear-gradient(90deg, rgba(110,76,44,.08) 0%, transparent 6%, transparent 94%, rgba(110,76,44,.08) 100%);
-  background-size:400px 400px, 100% 100%, 100% 100%, 100% 100%;
+  background-size:120px 120px, 400px 400px, 100% 100%, 100% 100%, 100% 100%;
   color:var(--ink);
   font:400 16px/1.8 'IBM Plex Sans Thai',sans-serif;
   overflow-x:hidden;
@@ -78,13 +79,13 @@ a{color:inherit;text-decoration:none}
 /* Top Nav */
 .topbar{
   position:sticky;top:0;z-index:30;
-  background:rgba(250,244,232,.9);
+  background:rgba(250,244,232,.92);
   backdrop-filter:blur(8px);
   border-bottom:2px dashed rgba(120,86,52,.28);
   box-shadow:0 4px 14px rgba(95,66,38,.08);
 }
 .topbar-in{
-  max-width:1080px;margin:auto;padding:14px 24px;
+  max-width:1080px;margin:auto;padding:12px 24px;
   display:flex;align-items:center;justify-content:space-between;gap:12px;
 }
 .brand{
@@ -97,9 +98,17 @@ a{color:inherit;text-decoration:none}
   border-radius:3px;transform:rotate(45deg);
   border:1.5px solid var(--gold);box-shadow:0 2px 4px rgba(0,0,0,.15);
 }
-.nav-links{display:flex;align-items:center;gap:20px;font-size:.9rem;color:var(--muted)}
+.nav-links{display:flex;align-items:center;gap:14px;font-size:.9rem;color:var(--muted)}
 .nav-links a{transition:color .2s}
 .nav-links a:hover{color:var(--red)}
+.sfx-btn{
+  width:36px;height:36px;padding:0;border-radius:50%;
+  display:inline-flex;align-items:center;justify-content:center;
+  font-size:1rem;background:var(--paper);border:1.5px solid rgba(110,78,46,.3);
+  color:var(--ink);cursor:pointer;transition:all .2s;
+}
+.sfx-btn:hover{border-color:var(--red);color:var(--red)}
+.sfx-btn.muted{opacity:.55}
 .nav-cta{
   background:var(--red);
   color:#fffaf0;border:1px solid #6b1d17;
@@ -143,6 +152,17 @@ button:hover{border-color:var(--red);color:var(--red);background:#fff}
   pointer-events:none;
 }
 
+/* ลายกนกมุมกรอบ (Thai Kanok Corner Ornaments) */
+.kanok{
+  position:absolute;width:36px;height:36px;pointer-events:none;z-index:4;opacity:.55;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='none' stroke='%23a87b32' stroke-width='2' d='M2 38 L2 14 C2 6 8 2 16 2 L38 2'/%3E%3Cpath fill='%23a87b32' d='M8 18 C8 11 12 8 19 8 C15 11 12 14 11 20 Z'/%3E%3Ccircle cx='8' cy='8' r='2.2' fill='%238c2820'/%3E%3C/svg%3E");
+  background-size:contain;background-repeat:no-repeat;
+}
+.k-tl{top:6px;left:6px}
+.k-tr{top:6px;right:6px;transform:scaleX(-1)}
+.k-bl{bottom:6px;left:6px;transform:scaleY(-1)}
+.k-br{bottom:6px;right:6px;transform:scale(-1,-1)}
+
 /* เทปกาววาชิ */
 .washi{
   position:absolute;height:20px;width:74px;
@@ -179,13 +199,13 @@ button:hover{border-color:var(--red);color:var(--red);background:#fff}
   transform:rotate(-3deg);
 }
 
-/* เส้นคั่นกระดาษฉีก */
+/* เส้นคั่นลายไทย */
 .torn-divider{
   display:flex;align-items:center;justify-content:center;gap:14px;
   margin:46px 0 34px;color:var(--gold);font-family:'Noto Serif Thai',serif;font-size:.9rem;letter-spacing:.12em;
 }
 .torn-divider::before,.torn-divider::after{
-  content:"";flex:1;height:1px;border-top:2px dashed rgba(168,123,50,.35);
+  content:"";flex:1;height:1px;border-top:2px dashed rgba(168,123,50,.38);
 }
 
 /* Split Hero */
@@ -353,14 +373,14 @@ button:hover{border-color:var(--red);color:var(--red);background:#fff}
 /* About Band */
 .about-band{
   max-width:780px;
-  padding:42px 44px;
+  padding:46px 44px;
   margin:20px auto 36px;
   text-align:center;
 }
 .about-band h2{margin:0 0 14px;font-size:1.5rem;color:var(--red)}
 .about-band p{margin:0 0 12px;color:var(--muted);font-size:.96rem;line-height:1.9}
 .about-band p:last-child{margin-bottom:0}
-@media(max-width:640px){.about-band{padding:32px 24px}}
+@media(max-width:640px){.about-band{padding:36px 24px}}
 
 /* Parade Strip */
 .parade-wrap{margin:24px 0 40px}
@@ -428,7 +448,7 @@ button:hover{border-color:var(--red);color:var(--red);background:#fff}
 #quiz .art-frame{max-width:290px;margin:18px auto;border:3px solid #fffdf8;border-radius:10px;box-shadow:0 8px 20px rgba(80,52,26,.18)}
 #quiz h2{font-size:1.32rem;line-height:1.6;margin:16px 0 8px;color:#2b1d12}
 
-/* ป้ายหัวข้อข้อคำถามแบบสมุดบันทึกโบราณ (แทนวงกลมแดง + หน้า X จาก 12) */
+/* ป้ายหัวข้อข้อคำถามแบบสมุดบันทึกโบราณ */
 .chapter-tag{
   display:inline-flex;align-items:center;gap:12px;
   color:var(--gold);font-family:'Noto Serif Thai',serif;
@@ -469,9 +489,27 @@ button:hover{border-color:var(--red);color:var(--red);background:#fff}
 .axis-fill-r{background:var(--gold);height:100%;transition:width .6s ease}
 .axis-note{font-size:.76rem;color:var(--muted);text-align:center;margin-top:6px}
 
+/* กล่องคู่เข้ากันได้ / ต่างขั้ว */
+.match-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:14px;
+  max-width:460px;margin:20px auto 6px;
+}
+.match-card{
+  background:#fffdf8;border:1.5px dashed rgba(168,123,50,.4);
+  border-radius:var(--r-sm);padding:12px 14px;cursor:pointer;
+  transition:all .2s ease;text-align:center;
+}
+.match-card:hover{border-color:var(--red);transform:translateY(-2px)}
+.match-card small{display:block;font-size:.74rem;color:var(--muted);margin-bottom:4px}
+.match-card b{display:block;font-family:'Noto Serif Thai',serif;color:var(--red);font-size:1.05rem}
+.match-card.good b{color:#2f6b47}
+@media(max-width:480px){.match-grid{grid-template-columns:1fr}}
+
 .result-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:24px}
 .btn-share{background:var(--red);color:#fffaf0;border-color:var(--red);box-shadow:0 3px 0 #5e1812}
 .btn-share:hover{background:var(--red-hover);border-color:var(--red-hover);color:#fff}
+.btn-save{background:var(--gold);color:#fffaf0;border-color:#8a6324;box-shadow:0 3px 0 #6e4e1a}
+.btn-save:hover{background:#946b29;border-color:#75531c;color:#fff}
 
 .mbti-hint{font-size:.76rem;color:var(--muted);opacity:.78;margin-top:16px;text-align:center!important;letter-spacing:.04em}
 .lore-box{
@@ -528,6 +566,7 @@ footer{text-align:center;margin-top:72px;color:var(--muted);border-top:2px dashe
     <nav class="nav-links">
       <a href="#about" class="hide-sm">ปฐมบท</a>
       <a href="#encyclopedia" class="hide-sm">สมุดภาพ 16 ตน</a>
+      <button class="sfx-btn" id="sfxToggle" title="เปิด/ปิดเสียงพลิกกระดาษ" aria-label="เปิดหรือปิดเสียง">🔊</button>
       <button class="nav-cta go-trigger">เปิดบันทึกผจญภัย</button>
     </nav>
   </div>
@@ -538,8 +577,8 @@ footer{text-align:center;margin-top:72px;color:var(--muted);border-top:2px dashe
   <section class="hero">
     <div class="hero-copy">
       <div class="eyebrow-row">
-        <span class="eyebrow">แบบจำลองสถานการณ์</span>
-       
+        <span class="eyebrow">✎ นิทานบททดสอบ 12 สถานการณ์</span>
+        <span class="stamp">ฉบับสมุดข่อย</span>
       </div>
       <h1>คุณคือสัตว์หิมพานต์<br>ตัวไหนในป่านี้</h1>
       <p class="lead">เมื่อคุณและแก๊งเพื่อนหลุดเข้าไปติดอยู่ในป่าหิมพานต์ การตัดสินใจตลอด 12 เหตุการณ์จะเผยให้เห็นว่าจิตวิญญาณของคุณต้องกับสัตว์หิมพานต์ตนใด</p>
@@ -561,6 +600,8 @@ footer{text-align:center;margin-top:72px;color:var(--muted);border-top:2px dashe
   <section class="about-band scrap-sheet stitched" id="about">
     <div class="washi washi-tl red"></div>
     <div class="washi washi-tr"></div>
+    <div class="kanok k-tl"></div><div class="kanok k-tr"></div>
+    <div class="kanok k-bl"></div><div class="kanok k-br"></div>
     <h2>ปฐมบทแห่งป่าหิมพานต์</h2>
     <p>ป่าหิมพานต์เป็นป่าในตำนานตามคติพุทธและพราหมณ์ เชื่อว่าตั้งอยู่เชิงเขาพระสุเมรุในดินแดนชมพูทวีป มีสระน้ำใหญ่ศักดิ์สิทธิ์ทั้งเจ็ด อันมี<b>สระอโนดาต</b>เป็นสำคัญ น้ำใสสะอาดจนมองเห็นก้อนกรวดและฝูงปลาสีทอง</p>
     <p>ภายในป่าเต็มไปด้วยพรรณไม้แปลกตาอย่าง<b>ต้นมักกะลีผล</b>และดอกไม้วิเศษ รวมถึงเป็นที่พำนักของสัตว์หิมพานต์หลากสายพันธุ์ ทั้งสัตว์ปีก สัตว์น้ำ และสัตว์ผสมในจินตนาการ ซึ่งช่างไทยแต่โบราณนิยมถ่ายทอดไว้ในจิตรกรรมฝาผนัง สมุดข่อย และงานประดับพระเมรุมาศ</p>
@@ -600,6 +641,7 @@ footer{text-align:center;margin-top:72px;color:var(--muted);border-top:2px dashe
 <div class="modal-bg" id="modal" hidden>
   <div class="modal-card scrap-sheet">
     <div class="washi washi-mid red"></div>
+    <div class="kanok k-tl"></div><div class="kanok k-tr"></div>
     <button class="modal-close" id="modalClose" aria-label="ปิด">✕</button>
     <div id="modalBody"></div>
   </div>
@@ -608,6 +650,48 @@ footer{text-align:center;margin-top:72px;color:var(--muted);border-top:2px dashe
 <div class="toast" id="toast"></div>
 
 <script>
+// === ระบบเสียงพลิกหน้ากระดาษ (Web Audio API) ===
+let soundOn = true;
+let audioCtx = null;
+const playPageFlip = () => {
+  if (!soundOn) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    const dur = 0.16;
+    const bufSize = Math.floor(audioCtx.sampleRate * dur);
+    const buf = audioCtx.createBuffer(1, bufSize, audioCtx.sampleRate);
+    const data = buf.getChannelData(0);
+    for (let k = 0; k < bufSize; k++) {
+      const env = Math.sin((k / bufSize) * Math.PI);
+      data[k] = (Math.random() * 2 - 1) * env * 0.28;
+    }
+    const noise = audioCtx.createBufferSource();
+    noise.buffer = buf;
+    const filter = audioCtx.createBiquadFilter();
+    filter.type = 'bandpass';
+    filter.frequency.setValueAtTime(1600, audioCtx.currentTime);
+    filter.frequency.exponentialRampToValueAtTime(900, audioCtx.currentTime + dur);
+    filter.Q.value = 1.4;
+    const gain = audioCtx.createGain();
+    gain.gain.setValueAtTime(0.22, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + dur);
+    noise.connect(filter);
+    filter.connect(gain);
+    gain.connect(audioCtx.destination);
+    noise.start();
+  } catch (e) {}
+};
+
+// ปุ่มเปิด-ปิดเสียง
+const sfxBtn = document.getElementById('sfxToggle');
+sfxBtn.onclick = () => {
+  soundOn = !soundOn;
+  sfxBtn.textContent = soundOn ? '🔊' : '🔇';
+  sfxBtn.classList.toggle('muted', !soundOn);
+  if (soundOn) playPageFlip();
+};
+
 // สร้างละอองทองลอยเบา ๆ
 const dustEl=document.getElementById('dust');
 for(let j=0;j<16;j++){
@@ -684,6 +768,18 @@ ISFP:['ครึ่งนางครึ่งสิงห์ (ท่อนบ�
 ESTP:['ตระกูลสิงห์ผสมม้า (หัวม้า ร่างราชสีห์)','ความเร็ว พลังการลุย และการก้าวไปข้างหน้า','ดุรงคไกรสรมาจาก "ดุรงค์" (ม้า) และ "ไกรสร" (สิงห์) ช่างไทยมักวาดให้อยู่ในท่าโจนทะยาน เพื่อสื่อถึงความมีชีวิตชีวา การเดินทาง และจังหวะโอกาสที่รวดเร็ว','ศีรษะและลำคอเป็นม้าศึก ลำตัวและอุ้งเท้าเป็นราชสีห์'],
 ESFP:['ครึ่งคนครึ่งนกยูง (หางนกยูงรำแพน ถือเครื่องดนตรี)','ความรื่นเริง เสน่ห์ทางศิลปะ และเสียงดนตรี','ชื่อมาจาก "มยุระ" (นกยูง) และ "คนธรรพ์" (เทวดาแห่งดนตรี) เสียงดนตรีของมยุระคนธรรพ์ช่วยสร้างความรื่นรมย์ไปทั่วป่าหิมพานต์','มีหางนกยูงแผ่รำแพนงดงาม มักถือขลุ่ยหรือพิณ']};
 
+// คู่เข้าขากันได้ดี (Golden Pair) และ คู่ต่างขั้ว (Opposite)
+const COMPAT = {
+  INTJ:['ENFP','ESFJ'], INTP:['ENTJ','ESFJ'],
+  ENTJ:['INTP','ISFP'], ENTP:['INFJ','ISFJ'],
+  INFJ:['ENTP','ESTP'], INFP:['ENFJ','ESTJ'],
+  ENFJ:['INFP','ISTP'], ENFP:['INTJ','ISTJ'],
+  ISTJ:['ESFP','ENFP'], ISFJ:['ESTP','ENTP'],
+  ESTJ:['ISFP','INFP'], ESFJ:['ISFP','INTJ'],
+  ISTP:['ESFJ','ENFJ'], ISFP:['ENFJ','ENTJ'],
+  ESTP:['ISFJ','INFJ'], ESFP:['ISTJ','INTJ']
+};
+
 const info=d=>{
   const [f,m,c,tr]=K[d[0]];
   return `${art(d)}<h3>${d[1]}</h3>
@@ -702,11 +798,141 @@ const $=x=>document.getElementById(x);
 const byId=t=>D.find(d=>d[0]==t);
 const showToast=msg=>{
   const t=$('toast');t.textContent=msg;t.classList.add('show');
-  setTimeout(()=>t.classList.remove('show'),2200);
+  setTimeout(()=>t.classList.remove('show'),2400);
 };
+
+// === ฟังก์ชันสร้างภาพการ์ดผลลัพธ์ขนาด 1080x1920 สำหรับ IG Story ===
+function downloadStoryCard(res, bestMatch, diffMatch){
+  showToast('กำลังวาดการ์ดสตอรี่...');
+  const canvas = document.createElement('canvas');
+  canvas.width = 1080;
+  canvas.height = 1920;
+  const ctx = canvas.getContext('2d');
+
+  // พื้นหลังสีกระดาษครีมอบอุ่น
+  const grad = ctx.createLinearGradient(0, 0, 1080, 1920);
+  grad.addColorStop(0, '#f9f2e4');
+  grad.addColorStop(0.5, '#f2e3c6');
+  grad.addColorStop(1, '#e6cfA3');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, 1080, 1920);
+
+  // กรอบเส้นคู่ลายไทย
+  ctx.strokeStyle = 'rgba(140, 40, 32, 0.35)';
+  ctx.lineWidth = 4;
+  ctx.strokeRect(48, 48, 984, 1824);
+  ctx.strokeStyle = 'rgba(168, 123, 50, 0.6)';
+  ctx.lineWidth = 2;
+  ctx.strokeRect(66, 66, 948, 1788);
+
+  // หัวเรื่องบน
+  ctx.fillStyle = '#8c2820';
+  ctx.font = '600 40px "Noto Serif Thai", serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('❖ บันทึกป่าหิมพานต์ ❖', 540, 170);
+
+  ctx.fillStyle = '#6d5642';
+  ctx.font = '400 32px "IBM Plex Sans Thai", sans-serif';
+  ctx.fillText('จิตวิญญาณของคุณต้องกับ...', 540, 235);
+
+  // กรอบรูปกลาง
+  const boxSize = 580;
+  const bx = (1080 - boxSize) / 2;
+  const by = 290;
+  ctx.fillStyle = '#fffdf7';
+  ctx.fillRect(bx - 16, by - 16, boxSize + 32, boxSize + 32);
+  ctx.strokeStyle = 'rgba(115, 82, 48, 0.35)';
+  ctx.lineWidth = 3;
+  ctx.strokeRect(bx - 16, by - 16, boxSize + 32, boxSize + 32);
+
+  const finishDraw = () => {
+    // ชื่อสัตว์
+    ctx.fillStyle = '#8c2820';
+    ctx.font = '700 84px "Noto Serif Thai", serif';
+    ctx.fillText(res[1], 540, 1020);
+
+    // สายพันธุ์
+    ctx.fillStyle = '#a87b32';
+    ctx.font = '600 34px "Noto Serif Thai", serif';
+    ctx.fillText(K[res[0]][0].split(' (')[0], 540, 1085);
+
+    // เส้นคั่น
+    ctx.strokeStyle = 'rgba(168, 123, 50, 0.45)';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(180, 1135);
+    ctx.lineTo(900, 1135);
+    ctx.stroke();
+
+    // ตัดบรรทัดคำอธิบายนิสัย
+    ctx.fillStyle = '#2f1f14';
+    ctx.font = '400 34px "IBM Plex Sans Thai", sans-serif';
+    const words = res[2].split(' ');
+    let line = '', y = 1215;
+    for (let w of words) {
+      const test = line + w + ' ';
+      if (ctx.measureText(test).width > 780) {
+        ctx.fillText(line.trim(), 540, y);
+        line = w + ' ';
+        y += 56;
+      } else {
+        line = test;
+      }
+    }
+    if (line) ctx.fillText(line.trim(), 540, y);
+
+    // กล่องคู่เข้าขากัน / ต่างขั้ว
+    const cardY = 1480;
+    ctx.fillStyle = 'rgba(255, 253, 247, 0.9)';
+    ctx.fillRect(110, cardY, 410, 150);
+    ctx.fillRect(560, cardY, 410, 150);
+    ctx.strokeStyle = 'rgba(168, 123, 50, 0.45)';
+    ctx.strokeRect(110, cardY, 410, 150);
+    ctx.strokeRect(560, cardY, 410, 150);
+
+    ctx.fillStyle = '#6d5642';
+    ctx.font = '400 26px "IBM Plex Sans Thai", sans-serif';
+    ctx.fillText('เข้าขากันได้ดี', 315, cardY + 52);
+    ctx.fillText('ต่างขั้วต้องปรับตัว', 765, cardY + 52);
+
+    ctx.fillStyle = '#2f6b47';
+    ctx.font = '600 40px "Noto Serif Thai", serif';
+    ctx.fillText(bestMatch[1], 315, cardY + 110);
+    ctx.fillStyle = '#8c2820';
+    ctx.fillText(diffMatch[1], 765, cardY + 110);
+
+    // ลายเซ็นด้านล่าง
+    ctx.fillStyle = '#6d5642';
+    ctx.font = '400 28px "IBM Plex Sans Thai", sans-serif';
+    ctx.fillText('คุณคือสัตว์หิมพานต์ตัวไหนในป่านี้', 540, 1785);
+
+    const a = document.createElement('a');
+    a.download = `himmapan-${res[0]}.png`;
+    a.href = canvas.toDataURL('image/png');
+    a.click();
+    showToast('บันทึกการ์ดสตอรี่เรียบร้อยแล้ว!');
+  };
+
+  const img = new Image();
+  img.crossOrigin = 'anonymous';
+  img.onload = () => {
+    ctx.drawImage(img, bx, by, boxSize, boxSize);
+    finishDraw();
+  };
+  img.onerror = () => {
+    ctx.fillStyle = '#2b1e14';
+    ctx.fillRect(bx, by, boxSize, boxSize);
+    ctx.fillStyle = '#f3e8d2';
+    ctx.font = '600 56px "Noto Serif Thai", serif';
+    ctx.fillText(res[1], 540, by + boxSize / 2);
+    finishDraw();
+  };
+  img.src = IMG[res[0]];
+}
 
 // Modal
 const openModal=d=>{
+  playPageFlip();
   $('modalBody').innerHTML=info(d);
   $('modal').hidden=false;
   document.body.style.overflow='hidden';
@@ -748,14 +974,15 @@ const renderGrid=(filter='all')=>{
 };
 renderGrid();
 $('filters').querySelectorAll('.filter-btn').forEach(btn=>btn.onclick=()=>{
+  playPageFlip();
   $('filters').querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('on'));
   btn.classList.add('on');
   renderGrid(btn.dataset.f);
 });
 
-const startQuiz=()=>{i=0;ans=[];$('home').hidden=true;$('quiz').hidden=false;show();scrollTo(0,0)};
+const startQuiz=()=>{playPageFlip();i=0;ans=[];$('home').hidden=true;$('quiz').hidden=false;show();scrollTo(0,0)};
 document.querySelectorAll('.go-trigger').forEach(btn=>btn.onclick=startQuiz);
-$('brandHome').onclick=e=>{e.preventDefault();$('quiz').hidden=true;$('home').hidden=false;scrollTo(0,0)};
+$('brandHome').onclick=e=>{e.preventDefault();playPageFlip();$('quiz').hidden=true;$('home').hidden=false;scrollTo(0,0)};
 
 const Q=[
 {axis:0,q:"จู่ ๆ คุณกับแก๊งเพื่อนก็ตื่นขึ้นกลางป่าหิมพานต์! วินาทีแรกที่ตั้งสติได้ คุณจะทำอะไรก่อน?",c:[["ตะโกนเรียกเช็กชื่อทุกคน ชวนคุยสร้างบรรยากาศไม่ให้แก๊งสติแตก",1],["เงียบ ๆ นั่งตั้งสติคนเดียวก่อน สังเกตรอบตัวว่ามันเกิดอะไรขึ้น",-1],["เดินเข้าไปปลุกและดึงเพื่อนทุกคนมารวมตัวคุยกันให้ครึกครื้น",1],["ถอยไปยืนข้าง ๆ เพื่อนสนิทสุดแค่คนเดียว แล้วค่อย ๆ กระซิบปรึกษากัน",-1]]},
@@ -778,6 +1005,8 @@ function show(){
   if(i<Q.length){
     const pct=Math.round((i/Q.length)*100);
     q.innerHTML=`<div class="washi washi-tl red"></div><div class="washi washi-tr"></div>
+      <div class="kanok k-tl"></div><div class="kanok k-tr"></div>
+      <div class="kanok k-bl"></div><div class="kanok k-br"></div>
       <div class="chapter-tag">❖ เหตุการณ์ที่ <b>${i+1}</b> / ${Q.length} ❖</div>
       <div class="progress"><b style="width:${pct}%"></b></div>
       <h2>${Q[i].q}</h2>
@@ -786,12 +1015,13 @@ function show(){
       </div>
       ${i?'<button id="back">← ย้อนกลับข้อก่อน</button>':''}`;
     q.querySelectorAll('.choice-btn').forEach((btn,k)=>btn.onclick=()=>{
+      playPageFlip();
       q.querySelectorAll('.choice-btn').forEach(b=>b.classList.remove('on'));
       btn.classList.add('on');
       ans[i]=k;
       setTimeout(()=>{i++;show();scrollTo(0,0)},200);
     });
-    if(i)q.querySelector('#back').onclick=()=>{i--;show();scrollTo(0,0)};
+    if(i)q.querySelector('#back').onclick=()=>{playPageFlip();i--;show();scrollTo(0,0)};
   } else {
     const scores=[0,0,0,0], counts=[0,0,0,0];
     Q.forEach((item,idx)=>{
@@ -819,6 +1049,9 @@ function show(){
     const res=find(mainType);
     const closeIdx=axes.reduce((best,a,idx)=>a.diff<axes[best].diff?idx:best,0);
     const alt=find(axes.map((a,idx)=>idx===closeIdx?a.lose:a.win).join(''));
+    const [bestCode, diffCode] = COMPAT[res[0]];
+    const bestMatch = find(bestCode);
+    const diffMatch = find(diffCode);
 
     const bars=axes.map(a=>{
       const lWin=a.lVal>a.rVal, rWin=a.rVal>a.lVal;
@@ -836,18 +1069,33 @@ function show(){
     }).join('');
 
     q.innerHTML=`<div class="washi washi-tl red"></div><div class="washi washi-tr"></div>
+      <div class="kanok k-tl"></div><div class="kanok k-tr"></div>
+      <div class="kanok k-bl"></div><div class="kanok k-br"></div>
       <div class="chapter-tag">❖ <b>บทสรุป</b> แห่งบันทึกหิมพานต์ ❖</div>${info(res)}
+      <div class="match-grid">
+        <div class="match-card good" data-code="${bestMatch[0]}">
+          <small>✦ เข้าขากันได้ดี</small>
+          <b>${bestMatch[1]}</b>
+        </div>
+        <div class="match-card" data-code="${diffMatch[0]}">
+          <small>❖ ต่างขั้วต้องปรับตัว</small>
+          <b>${diffMatch[1]}</b>
+        </div>
+      </div>
       <div style="margin:24px 0">${bars}</div>
       <p style="color:var(--muted);font-size:.9rem">ตนที่ใกล้เคียงรองลงมา: <b style="color:var(--red);font-weight:600">${alt[1]}</b></p>
       <div class="result-actions">
-        <button class="btn-share" id="shareBtn">คัดลอกผลลัพธ์</button>
+        <button class="btn-save" id="saveImgBtn">บันทึกเป็นรูปภาพ (สตอรี่)</button>
+        <button class="btn-share" id="shareBtn">คัดลอกข้อความ</button>
         <button id="homeBtn">กลับสู่หน้าแรก</button>
       </div>`;
+    q.querySelectorAll('.match-card').forEach(el=>el.onclick=()=>openModal(byId(el.dataset.code)));
+    q.querySelector('#saveImgBtn').onclick=()=>downloadStoryCard(res, bestMatch, diffMatch);
     q.querySelector('#shareBtn').onclick=()=>{
-      const txt=`คุณคือสัตว์หิมพานต์ตัวไหนในป่านี้ | ฉันคือ "${res[1]}"\n${res[2]}\n(ตนรองที่ใกล้เคียง: ${alt[1]})`;
+      const txt=`คุณคือสัตว์หิมพานต์ตัวไหนในป่านี้ | ฉันคือ "${res[1]}"\n${res[2]}\nเข้าขากับ: ${bestMatch[1]} | ต่างขั้ว: ${diffMatch[1]}`;
       navigator.clipboard?.writeText(txt).then(()=>showToast('คัดลอกผลลัพธ์เรียบร้อยแล้ว')).catch(()=>showToast('ไม่สามารถคัดลอกอัตโนมัติได้'));
     };
-    q.querySelector('#homeBtn').onclick=()=>{q.hidden=true;$('home').hidden=false;scrollTo(0,0)};
+    q.querySelector('#homeBtn').onclick=()=>{playPageFlip();q.hidden=true;$('home').hidden=false;scrollTo(0,0)};
   }
 }
 </script></body></html>
